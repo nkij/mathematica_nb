@@ -1,0 +1,121 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      3207,        111]
+NotebookOptionsPosition[      2729,         94]
+NotebookOutlinePosition[      3128,        110]
+CellTagsIndexPosition[      3085,        107]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["ABCD ", "Section",
+ CellChangeTimes->{{3.9680321710778837`*^9, 3.9680321789934587`*^9}, 
+   3.968032268652875*^9},ExpressionUUID->"f9eca6b4-121d-46c9-aa78-\
+638e6cdf3592"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"f1", " ", "=", " ", "175"}], ";"}], " ", 
+  RowBox[{"(*", "mm", "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"d1", " ", "=", " ", "f1"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"theta1", " ", "=", " ", "0"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"x1", " ", "=", " ", "2.4"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"D1", " ", "=", " ", 
+   RowBox[{"(", GridBox[{
+      {"1", "d1"},
+      {"0", "1"}
+     }], ")"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"L1", " ", "=", " ", 
+   RowBox[{"(", GridBox[{
+      {"1", "0"},
+      {
+       RowBox[{"-", 
+        FractionBox["1", "f1"]}], "1"}
+     }], ")"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"D12", " ", "=", " ", 
+   RowBox[{"(", GridBox[{
+      {"1", 
+       RowBox[{"d1", "+", "d2"}]},
+      {"0", "1"}
+     }], ")"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"L2", " ", "=", " ", 
+   RowBox[{"(", GridBox[{
+      {"1", "0"},
+      {
+       FractionBox[
+        RowBox[{"-", "1"}], "f2"], "1"}
+     }], ")"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"D2", " ", "=", " ", 
+   RowBox[{"(", GridBox[{
+      {"1", "d2"},
+      {"0", "1"}
+     }], ")"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"input", " ", "=", " ", 
+   RowBox[{"(", GridBox[{
+      {"x1"},
+      {"theta1"}
+     }], ")"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"T", " ", "=", " ", 
+    RowBox[{"D2", ".", "L2", ".", "D12", ".", "L1", ".", "D1"}]}], ";"}], 
+  " "}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"output", " ", "=", " ", 
+   RowBox[{"T", ".", "input"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"MatrixForm", "[", "T", "]"}], "\[IndentingNewLine]", 
+ RowBox[{"MatrixForm", "[", "output", "]"}]}], "Input",
+ CellChangeTimes->{{3.968032208254504*^9, 
+  3.968032220431884*^9}},ExpressionUUID->"43a16850-d033-4b68-a1e9-\
+5a038e60331e"]
+}, Open  ]]
+},
+WindowSize->{808, 673},
+WindowMargins->{{183, Automatic}, {-27, Automatic}},
+FrontEndVersion->"13.2 for Mac OS X ARM (64-bit) (November 18, 2022)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"7403a1e0-6b77-464d-99b8-ed7d385ff3dd"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 177, 3, 67, "Section",ExpressionUUID->"f9eca6b4-121d-46c9-aa78-638e6cdf3592"],
+Cell[760, 27, 1953, 64, 426, "Input",ExpressionUUID->"43a16850-d033-4b68-a1e9-5a038e60331e"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

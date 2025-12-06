@@ -1,0 +1,286 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      9547,        278]
+NotebookOptionsPosition[      6506,        214]
+NotebookOutlinePosition[      6902,        230]
+CellTagsIndexPosition[      6859,        227]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Green vs red absorption according to Raicol", "Section",
+ CellChangeTimes->{{3.949191900511181*^9, 3.9491919093678417`*^9}, {
+  3.949194966152233*^9, 
+  3.949194966962953*^9}},ExpressionUUID->"c24182f6-f750-4a67-990f-\
+ba4d3e692c31"],
+
+Cell[CellGroupData[{
+
+Cell["green loss per cm in % at 4kW/cm^2 green", "Subsubsection",
+ CellChangeTimes->{{3.949192064714518*^9, 3.949192071139485*^9}, {
+  3.94919418500556*^9, 
+  3.9491941895851307`*^9}},ExpressionUUID->"4e391d5e-ecd8-4fb0-a619-\
+e7aee60fb972"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"117800.0", " ", 
+  SuperscriptBox["10", 
+   RowBox[{"-", "6"}]], " ", "100"}]], "Input",
+ CellChangeTimes->{{3.949191859306324*^9, 3.949191877582054*^9}, {
+  3.949192053281137*^9, 3.949192053746463*^9}},
+ CellLabel->
+  "In[653]:=",ExpressionUUID->"877f55f1-a6fd-4cb2-b0eb-e7798c352bf2"],
+
+Cell[BoxData["11.78`"], "Output",
+ CellChangeTimes->{{3.949191871036982*^9, 3.9491918783223953`*^9}, 
+   3.9491920542541933`*^9},
+ CellLabel->
+  "Out[653]=",ExpressionUUID->"4160718c-8a36-4ec6-8d53-6ed6fb1897db"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"(*", 
+  RowBox[{"for", " ", "5", "mm", " ", "crystal"}], "*)"}]], "Input",Expression\
+UUID->"128c02a5-7fdc-4930-95bf-d9823350ecd3"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"0.5", " ", "11.78"}]], "Input",
+ CellLabel->
+  "In[670]:=",ExpressionUUID->"a810571a-de25-4a09-ba01-eaf8f9ab8853"],
+
+Cell[BoxData["5.89`"], "Output",
+ CellChangeTimes->{3.949194159887248*^9},
+ CellLabel->
+  "Out[670]=",ExpressionUUID->"79baa7d0-cc41-40a6-a90f-15e0373e93d1"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["green loss - What we saw on Feb 12 (200mW input, 4kW/cm^2)", \
+"Subsubsection",
+ CellChangeTimes->{{3.950310987080803*^9, 3.950310992592988*^9}, {
+  3.9503120226670218`*^9, 3.9503120400325108`*^9}, {3.9503121144900093`*^9, 
+  3.9503121161337337`*^9}},ExpressionUUID->"7a812d0f-5b64-4797-a286-\
+8ef09928540e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox[
+   RowBox[{"(", 
+    RowBox[{"0.0775", "-", "0.063"}], ")"}], "0.0775"], "100"}]], "Input",
+ CellChangeTimes->{{3.950310999767708*^9, 3.9503110278998632`*^9}},
+ CellLabel->"In[12]:=",ExpressionUUID->"f97c166d-350f-4153-862b-a41278b90d23"],
+
+Cell[BoxData["18.70967741935484`"], "Output",
+ CellChangeTimes->{3.950311028511553*^9},
+ CellLabel->"Out[12]=",ExpressionUUID->"513ca264-bf66-4070-b663-56f3f88b18ed"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+green loss - What we saw the first time (30 mW input, 600W/cm^2)\
+\>", "Subsubsection",
+ CellChangeTimes->{{3.950312092709899*^9, 3.950312119382432*^9}, {
+  3.950312233805846*^9, 
+  3.950312239463996*^9}},ExpressionUUID->"aaaa89c7-985d-4a73-ba68-\
+e34d60064c37"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox[
+   RowBox[{"0.03", "-", "0.017"}], "0.03"], "100"}]], "Input",
+ CellChangeTimes->{{3.9503120467772617`*^9, 3.9503120655978928`*^9}},
+ CellLabel->"In[13]:=",ExpressionUUID->"04742b7d-3e7c-4b22-ad3a-6e9eec291236"],
+
+Cell[BoxData["43.33333333333333`"], "Output",
+ CellChangeTimes->{3.950312065995545*^9},
+ CellLabel->"Out[13]=",ExpressionUUID->"625cb451-76c6-4daa-92fc-a529aa7411e8"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.949194152362812*^9, 
+  3.949194153393188*^9}},ExpressionUUID->"fa161e72-dfc1-48b9-b52b-\
+c1f0ceccedf8"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["red loss per cm in %", "Subsubsection",
+ CellChangeTimes->{{3.949192586530814*^9, 
+  3.949192591509562*^9}},ExpressionUUID->"7cc58ef3-bd24-410e-a72a-\
+359a2a908016"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"17.0", " ", 
+  SuperscriptBox["10", 
+   RowBox[{"-", "6"}]], "100"}]], "Input",
+ CellChangeTimes->{{3.949193193987256*^9, 3.949193202397002*^9}},
+ CellLabel->
+  "In[656]:=",ExpressionUUID->"1edd4999-0dd4-42e9-b8b3-c62a1cb14dad"],
+
+Cell[BoxData["0.0017`"], "Output",
+ CellChangeTimes->{{3.9491931991603537`*^9, 3.949193202827324*^9}},
+ CellLabel->
+  "Out[656]=",ExpressionUUID->"fb3bf978-d10f-4841-8010-7eb0c1982bb4"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"(*", 
+  RowBox[{"for", " ", "5", "mm", " ", "crystal"}], "*)"}]], "Input",Expression\
+UUID->"d5fcdd54-3ad6-4ed5-8d3d-ff658af65b6d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"0.5", "*", " ", "0.0017"}]], "Input",
+ CellChangeTimes->{{3.94919321682159*^9, 3.9491932262922907`*^9}},
+ CellLabel->
+  "In[671]:=",ExpressionUUID->"d406e0cb-c00a-4004-9c9a-65dbf862cff4"],
+
+Cell[BoxData["0.00085`"], "Output",
+ CellChangeTimes->{3.949193706402163*^9, 3.949194167750824*^9},
+ CellLabel->
+  "Out[671]=",ExpressionUUID->"65c472b7-61ab-4c82-adf5-df50a4905b57"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["According to Wang et al ", "Subsection",
+ CellChangeTimes->{{3.949195016127096*^9, 3.949195047321686*^9}, {
+  3.949201874210349*^9, 
+  3.9492018746180553`*^9}},ExpressionUUID->"677e659b-90da-49c8-8a70-\
+f593f9416b23"],
+
+Cell["\<\
+532 intensity of 320 MW/cm^2, 20 Hz repetition rate, pulse length 5 ns, \
+translate to \
+\>", "Text",
+ CellChangeTimes->{{3.9492018825625763`*^9, 3.949201924632276*^9}, {
+  3.9492020207205143`*^9, 
+  3.949202022891672*^9}},ExpressionUUID->"154be917-9648-47f5-a75d-\
+88d73d8bbe1a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"320.0", " ", 
+  SuperscriptBox["10", "6"], " ", "20", " ", "5", " ", 
+  SuperscriptBox["10", 
+   RowBox[{"-", "9"}]]}]], "Input",
+ CellChangeTimes->{{3.949201953790938*^9, 3.949201966653632*^9}, {
+  3.949202000561702*^9, 3.949202001573494*^9}},
+ CellLabel->
+  "In[674]:=",ExpressionUUID->"ac978f08-b9e8-47a9-86e6-d642522aa97b"],
+
+Cell[BoxData["32.`"], "Output",
+ CellChangeTimes->{{3.9492019639791403`*^9, 3.949201967028825*^9}, 
+   3.9492020023032837`*^9},
+ CellLabel->
+  "Out[674]=",ExpressionUUID->"44cd67b5-c9a4-4d69-be7a-f459f67a391c"]
+}, Open  ]],
+
+Cell["32 W/cm^2", "Text",
+ CellChangeTimes->{{3.949202007134222*^9, 
+  3.949202010905662*^9}},ExpressionUUID->"10d7de24-b1f7-4e1c-8cc7-\
+c445144715c9"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{955, 773},
+WindowMargins->{{10, Automatic}, {Automatic, 0}},
+FrontEndVersion->"13.2 for Mac OS X ARM (64-bit) (November 18, 2022)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"30194e95-d67e-4c76-bf13-7bfff3970198"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 239, 4, 67, "Section",ExpressionUUID->"c24182f6-f750-4a67-990f-ba4d3e692c31"],
+Cell[CellGroupData[{
+Cell[844, 30, 241, 4, 45, "Subsubsection",ExpressionUUID->"4e391d5e-ecd8-4fb0-a619-e7aee60fb972"],
+Cell[CellGroupData[{
+Cell[1110, 38, 310, 7, 30, "Input",ExpressionUUID->"877f55f1-a6fd-4cb2-b0eb-e7798c352bf2"],
+Cell[1423, 47, 212, 4, 34, "Output",ExpressionUUID->"4160718c-8a36-4ec6-8d53-6ed6fb1897db"]
+}, Open  ]],
+Cell[1650, 54, 155, 3, 30, "Input",ExpressionUUID->"128c02a5-7fdc-4930-95bf-d9823350ecd3"],
+Cell[CellGroupData[{
+Cell[1830, 61, 138, 3, 30, "Input",ExpressionUUID->"a810571a-de25-4a09-ba01-eaf8f9ab8853"],
+Cell[1971, 66, 157, 3, 34, "Output",ExpressionUUID->"79baa7d0-cc41-40a6-a90f-15e0373e93d1"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2177, 75, 314, 5, 45, "Subsubsection",ExpressionUUID->"7a812d0f-5b64-4797-a286-8ef09928540e"],
+Cell[CellGroupData[{
+Cell[2516, 84, 277, 6, 48, "Input",ExpressionUUID->"f97c166d-350f-4153-862b-a41278b90d23"],
+Cell[2796, 92, 166, 2, 34, "Output",ExpressionUUID->"513ca264-bf66-4070-b663-56f3f88b18ed"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3011, 100, 272, 6, 45, "Subsubsection",ExpressionUUID->"aaaa89c7-985d-4a73-ba68-e34d60064c37"],
+Cell[CellGroupData[{
+Cell[3308, 110, 250, 5, 48, "Input",ExpressionUUID->"04742b7d-3e7c-4b22-ad3a-6e9eec291236"],
+Cell[3561, 117, 166, 2, 34, "Output",ExpressionUUID->"625cb451-76c6-4daa-92fc-a529aa7411e8"]
+}, Open  ]],
+Cell[3742, 122, 152, 3, 30, "Input",ExpressionUUID->"fa161e72-dfc1-48b9-b52b-c1f0ceccedf8"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3931, 130, 171, 3, 45, "Subsubsection",ExpressionUUID->"7cc58ef3-bd24-410e-a72a-359a2a908016"],
+Cell[CellGroupData[{
+Cell[4127, 137, 252, 6, 30, "Input",ExpressionUUID->"1edd4999-0dd4-42e9-b8b3-c62a1cb14dad"],
+Cell[4382, 145, 185, 3, 34, "Output",ExpressionUUID->"fb3bf978-d10f-4841-8010-7eb0c1982bb4"]
+}, Open  ]],
+Cell[4582, 151, 155, 3, 30, "Input",ExpressionUUID->"d5fcdd54-3ad6-4ed5-8d3d-ff658af65b6d"],
+Cell[CellGroupData[{
+Cell[4762, 158, 211, 4, 30, "Input",ExpressionUUID->"d406e0cb-c00a-4004-9c9a-65dbf862cff4"],
+Cell[4976, 164, 182, 3, 34, "Output",ExpressionUUID->"65c472b7-61ab-4c82-adf5-df50a4905b57"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5207, 173, 223, 4, 54, "Subsection",ExpressionUUID->"677e659b-90da-49c8-8a70-f593f9416b23"],
+Cell[5433, 179, 290, 7, 35, "Text",ExpressionUUID->"154be917-9648-47f5-a75d-88d73d8bbe1a"],
+Cell[CellGroupData[{
+Cell[5748, 190, 351, 8, 30, "Input",ExpressionUUID->"ac978f08-b9e8-47a9-86e6-d642522aa97b"],
+Cell[6102, 200, 210, 4, 34, "Output",ExpressionUUID->"44cd67b5-c9a4-4d69-be7a-f459f67a391c"]
+}, Open  ]],
+Cell[6327, 207, 151, 3, 35, "Text",ExpressionUUID->"10d7de24-b1f7-4e1c-8cc7-c445144715c9"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

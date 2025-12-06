@@ -1,0 +1,240 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      8494,        232]
+NotebookOptionsPosition[      6206,        184]
+NotebookOutlinePosition[      6604,        200]
+CellTagsIndexPosition[      6561,        197]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["QUBIG EOM max power", "Section",
+ CellChangeTimes->{{3.802857395171929*^9, 3.80285740090026*^9}, {
+  3.8038716011703653`*^9, 
+  3.803871612160049*^9}},ExpressionUUID->"4a4a9b2e-1ec9-4848-8b10-\
+30107afc8691"],
+
+Cell[TextData[{
+ "QUBIG EOM Max intensity ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"<", 
+    RowBox[{"2", 
+     RowBox[{"W", "/", 
+      SuperscriptBox["mm", "2"]}]}]}], TraditionalForm]],ExpressionUUID->
+  "32612025-c48f-4926-a3af-c2337dbb0673"]
+}], "Text",
+ CellChangeTimes->{{3.802857408938332*^9, 
+  3.8028574227622213`*^9}},ExpressionUUID->"67715718-e41c-4e9c-9481-\
+4e9513882ae8"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"wEOMQB", " ", "=", " ", "0.350"}], " ", ";"}], " ", 
+  RowBox[{"(*", 
+   RowBox[{"waist", " ", "at", " ", "EOM", " ", "in", " ", "mm"}], 
+   "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{"AwQB", " ", "=", " ", 
+  RowBox[{"\[Pi]", " ", 
+   SuperscriptBox["wEOMQB", "2"], " "}]}]}], "Input",
+ CellChangeTimes->{{3.802857434091248*^9, 3.802857504154677*^9}, 
+   3.802857681576058*^9, {3.802857767979211*^9, 3.80285784591186*^9}, {
+   3.8028590033452272`*^9, 3.802859003822652*^9}, {3.812355555003558*^9, 
+   3.812355562601349*^9}, {3.8123679566421967`*^9, 
+   3.812367956867077*^9}},ExpressionUUID->"00a29511-1d20-46e6-a873-\
+6ba4ea19befa"],
+
+Cell[BoxData["0.3848451000647496`"], "Output",
+ CellChangeTimes->{{3.80285747917752*^9, 3.802857504376666*^9}, 
+   3.802857681800603*^9, 3.80285778459993*^9, 3.8028578148242683`*^9, 
+   3.8028578492396*^9, 3.802859004920376*^9},
+ CellLabel->"Out[88]=",ExpressionUUID->"aec57b3f-e425-4422-ad1e-6acbca5c2f9f"]
+}, Open  ]],
+
+Cell["How much power can EOM tolerate? 770mW", "Text",
+ CellChangeTimes->{{3.802857559801117*^9, 3.8028576124095697`*^9}, {
+  3.802858678701775*^9, 3.802858681074381*^9}, {3.802859015674594*^9, 
+  3.802859015847146*^9}, {3.802860644762948*^9, 3.8028606459728737`*^9}, {
+  3.802907767882854*^9, 
+  3.802907768008066*^9}},ExpressionUUID->"89029cfe-4764-4dca-bf66-\
+53142df4515e"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"2", " ", "AwQB"}]], "Input",
+ CellChangeTimes->{{3.8028576436416473`*^9, 3.8028576522288094`*^9}, {
+  3.802858673802112*^9, 3.802858674214472*^9}, {3.812355571998576*^9, 
+  3.812355574219558*^9}},ExpressionUUID->"342c4bd7-5284-4fc9-94c8-\
+8b669e433ac2"],
+
+Cell[BoxData["0.7696902001294992`"], "Output",
+ CellChangeTimes->{3.8028586746152983`*^9, 3.802859008352593*^9},
+ CellLabel->"Out[89]=",ExpressionUUID->"169aa574-c93b-4b5c-9c76-5fd2f7ccb829"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Modulation depth", "Subsection",
+ CellChangeTimes->{{3.805719569796236*^9, 3.805719574780449*^9}, {
+  3.8057196266302347`*^9, 
+  3.805719627423891*^9}},ExpressionUUID->"0914e8c9-9b14-445e-be1b-\
+f3a888544a55"],
+
+Cell["gamma = 1 at 23.6 dBm input", "Text",
+ CellChangeTimes->{{3.805719629103628*^9, 
+  3.805719638432415*^9}},ExpressionUUID->"7733094d-6412-4caf-b19a-\
+3f3677c25f23"],
+
+Cell["gamma at 15 dBm input", "Text",
+ CellChangeTimes->{{3.805719648925953*^9, 
+  3.805719654437563*^9}},ExpressionUUID->"992ec4f4-be6b-4030-becd-\
+185f0244d999"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ FractionBox["15", "23.6"]], "Input",
+ CellChangeTimes->{{3.80571961813696*^9, 3.8057196198265247`*^9}},
+ CellLabel->
+  "In[263]:=",ExpressionUUID->"9405d329-0eae-40f0-aaa5-9b6eadc2f9d2"],
+
+Cell[BoxData["0.635593220338983`"], "Output",
+ CellChangeTimes->{3.805719620292492*^9},
+ CellLabel->
+  "Out[263]=",ExpressionUUID->"337ab002-d7ab-4ceb-9bce-c52c9bd4da9c"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["New Focus 4003 and 4004", "Section",
+ CellChangeTimes->{{3.812355100792782*^9, 3.812355105343007*^9}, {
+  3.8123555186097*^9, 
+  3.812355521388506*^9}},ExpressionUUID->"31d5d36f-a989-4c4f-96ec-\
+529cf9dfd4e6"],
+
+Cell["New Focus 4003, 4004 Max intensity 4 W/mm^2 for 1064", "Text",
+ CellChangeTimes->{{3.812355128898407*^9, 3.8123551503583517`*^9}, {
+  3.812355524797326*^9, 
+  3.812355527810227*^9}},ExpressionUUID->"f36cc7f6-8480-42dc-93c7-\
+363edb4d9f7a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"wEOMNF", " ", "=", " ", "0.300"}], " ", ";", " ", 
+  RowBox[{"(*", 
+   RowBox[{"waist", " ", "at", " ", "EOM", " ", "in", " ", "mm"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"AwNF", " ", "=", " ", 
+   RowBox[{"\[Pi]", " ", 
+    SuperscriptBox["wEOMNF", "2"], " "}]}]}]], "Input",
+ CellChangeTimes->{{3.8123555401839027`*^9, 3.812355566918144*^9}, {
+  3.812502099984269*^9, 3.812502104447669*^9}, {3.8125021452669697`*^9, 
+  3.8125021458060083`*^9}, {3.812518649494174*^9, 3.812518650358705*^9}},
+ CellLabel->
+  "In[222]:=",ExpressionUUID->"8403b84c-f030-4896-b141-622629473cd1"],
+
+Cell[BoxData["0.2827433388230814`"], "Output",
+ CellChangeTimes->{{3.812502130845316*^9, 3.812502147732401*^9}, 
+   3.812518652638864*^9},
+ CellLabel->
+  "Out[222]=",ExpressionUUID->"fca9178a-2598-4309-8ccd-26ff4563d9d5"]
+}, Open  ]],
+
+Cell["How much power can EOM tolerate? -- More than 1 Watt", "Text",
+ CellChangeTimes->{{3.812502119753009*^9, 3.812502155198378*^9}, {
+  3.812518657819591*^9, 
+  3.812518658342857*^9}},ExpressionUUID->"79ecd498-8dfc-4331-8cce-\
+a8281fe73bae"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"4", " ", "AwNF"}]], "Input",
+ CellChangeTimes->{{3.812502123856861*^9, 3.8125021281449537`*^9}},
+ CellLabel->
+  "In[223]:=",ExpressionUUID->"e338c385-2204-46d7-b8aa-8c17ef29e783"],
+
+Cell[BoxData["1.1309733552923256`"], "Output",
+ CellChangeTimes->{{3.812502129460204*^9, 3.812502151214759*^9}, 
+   3.812518655208378*^9},
+ CellLabel->
+  "Out[223]=",ExpressionUUID->"ab53741c-61dc-486e-9bca-1e4050c2227d"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{808, 700},
+WindowMargins->{{-162, Automatic}, {Automatic, -806}},
+FrontEndVersion->"12.1 for Mac OS X x86 (64-bit) (March 18, 2020)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"48f859e2-d2bf-4458-a7f6-9ea45a0e65ce"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 214, 4, 67, "Section",ExpressionUUID->"4a4a9b2e-1ec9-4848-8b10-30107afc8691"],
+Cell[797, 28, 385, 12, 36, "Text",ExpressionUUID->"67715718-e41c-4e9c-9481-4e9513882ae8"],
+Cell[CellGroupData[{
+Cell[1207, 44, 682, 15, 52, "Input",ExpressionUUID->"00a29511-1d20-46e6-a873-6ba4ea19befa"],
+Cell[1892, 61, 307, 4, 34, "Output",ExpressionUUID->"aec57b3f-e425-4422-ad1e-6acbca5c2f9f"]
+}, Open  ]],
+Cell[2214, 68, 377, 6, 35, "Text",ExpressionUUID->"89029cfe-4764-4dca-bf66-53142df4515e"],
+Cell[CellGroupData[{
+Cell[2616, 78, 277, 5, 30, "Input",ExpressionUUID->"342c4bd7-5284-4fc9-94c8-8b669e433ac2"],
+Cell[2896, 85, 191, 2, 34, "Output",ExpressionUUID->"169aa574-c93b-4b5c-9c76-5fd2f7ccb829"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3124, 92, 215, 4, 54, "Subsection",ExpressionUUID->"0914e8c9-9b14-445e-be1b-f3a888544a55"],
+Cell[3342, 98, 169, 3, 35, "Text",ExpressionUUID->"7733094d-6412-4caf-b19a-3f3677c25f23"],
+Cell[3514, 103, 163, 3, 35, "Text",ExpressionUUID->"992ec4f4-be6b-4030-becd-185f0244d999"],
+Cell[CellGroupData[{
+Cell[3702, 110, 201, 4, 48, "Input",ExpressionUUID->"9405d329-0eae-40f0-aaa5-9b6eadc2f9d2"],
+Cell[3906, 116, 170, 3, 34, "Output",ExpressionUUID->"337ab002-d7ab-4ceb-9bce-c52c9bd4da9c"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4137, 126, 215, 4, 67, "Section",ExpressionUUID->"31d5d36f-a989-4c4f-96ec-529cf9dfd4e6"],
+Cell[4355, 132, 245, 4, 35, "Text",ExpressionUUID->"f36cc7f6-8480-42dc-93c7-363edb4d9f7a"],
+Cell[CellGroupData[{
+Cell[4625, 140, 619, 13, 52, "Input",ExpressionUUID->"8403b84c-f030-4896-b141-622629473cd1"],
+Cell[5247, 155, 221, 4, 34, "Output",ExpressionUUID->"fca9178a-2598-4309-8ccd-26ff4563d9d5"]
+}, Open  ]],
+Cell[5483, 162, 243, 4, 35, "Text",ExpressionUUID->"79ecd498-8dfc-4331-8cce-a8281fe73bae"],
+Cell[CellGroupData[{
+Cell[5751, 170, 203, 4, 30, "Input",ExpressionUUID->"e338c385-2204-46d7-b8aa-8c17ef29e783"],
+Cell[5957, 176, 221, 4, 34, "Output",ExpressionUUID->"ab53741c-61dc-486e-9bca-1e4050c2227d"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

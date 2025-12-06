@@ -1,0 +1,160 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      4992,        150]
+NotebookOptionsPosition[      3333,        112]
+NotebookOutlinePosition[      3735,        128]
+CellTagsIndexPosition[      3692,        125]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["Beat frequencies", "Text",
+ CellChangeTimes->{{3.8284146466402407`*^9, 
+  3.8284146499154177`*^9}},ExpressionUUID->"84484400-fadc-4bfe-b70f-\
+cbb7aa6f4849"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"105.4", "-", "7.839"}]], "Input",
+ CellChangeTimes->{{3.828414027662959*^9, 3.82841403346351*^9}},
+ CellLabel->
+  "In[304]:=",ExpressionUUID->"51f502f1-0785-47b0-a32b-46e224bd3b2b"],
+
+Cell[BoxData["97.561`"], "Output",
+ CellChangeTimes->{3.82841403430058*^9},
+ CellLabel->
+  "Out[304]=",ExpressionUUID->"17d6e644-0b16-40d5-90cd-deee0da6bb49"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"105.4", " ", "2"}]], "Input",
+ CellChangeTimes->{{3.828414065559774*^9, 3.828414069486888*^9}, {
+  3.828414107191123*^9, 3.828414107354682*^9}},
+ CellLabel->
+  "In[310]:=",ExpressionUUID->"fc2b5d8c-5d9d-4a5b-b9d7-39f5719ea1d4"],
+
+Cell[BoxData["210.8`"], "Output",
+ CellChangeTimes->{3.828414069730192*^9, 3.828414107612399*^9},
+ CellLabel->
+  "Out[310]=",ExpressionUUID->"c9dc3f53-c9fb-4a13-9a65-dd890ef4b15f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"210.8", "-", "120.9"}]], "Input",
+ CellChangeTimes->{{3.82841407431673*^9, 3.8284140841924047`*^9}, {
+  3.828414114783391*^9, 3.8284141156460657`*^9}},
+ CellLabel->
+  "In[311]:=",ExpressionUUID->"b5b48b2f-a555-4cb7-83b1-3548d9dd3aff"],
+
+Cell[BoxData["89.9`"], "Output",
+ CellChangeTimes->{{3.828414076689999*^9, 3.828414084474248*^9}, 
+   3.8284141159624243`*^9},
+ CellLabel->
+  "Out[311]=",ExpressionUUID->"bf608e23-9ced-4a36-ab67-717fc5700918"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"120.9", " ", "2"}]], "Input",
+ CellChangeTimes->{{3.8284140975881557`*^9, 3.828414099950973*^9}},
+ CellLabel->
+  "In[312]:=",ExpressionUUID->"7fe1cd3b-1b02-40c6-8a7b-5c938532432f"],
+
+Cell[BoxData["241.8`"], "Output",
+ CellChangeTimes->{{3.828414100401389*^9, 3.828414121882896*^9}},
+ CellLabel->
+  "Out[312]=",ExpressionUUID->"cacd1a67-1589-4da4-ae01-2995f5638eb3"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"241.8", "-", "105.4"}]], "Input",
+ CellChangeTimes->{{3.828414130154024*^9, 3.8284141346358843`*^9}},
+ CellLabel->
+  "In[313]:=",ExpressionUUID->"675e3375-ac44-4ea7-a25b-6831347b6c03"],
+
+Cell[BoxData["136.4`"], "Output",
+ CellChangeTimes->{3.8284141349372396`*^9},
+ CellLabel->
+  "Out[313]=",ExpressionUUID->"e64b053b-82ba-400e-b216-996499f05dc3"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"69", "-", "28"}]], "Input",
+ CellChangeTimes->{{3.828414576482937*^9, 3.828414578000033*^9}},
+ CellLabel->
+  "In[358]:=",ExpressionUUID->"515c0daf-6dc2-4778-ac86-bcbe993bafac"],
+
+Cell[BoxData["41"], "Output",
+ CellChangeTimes->{3.828414578315444*^9},
+ CellLabel->
+  "Out[358]=",ExpressionUUID->"978949b0-9c7a-4d75-ab05-eb6eda87474d"]
+}, Open  ]]
+},
+WindowSize->{808, 747},
+WindowMargins->{{-2109, Automatic}, {Automatic, -554}},
+FrontEndVersion->"12.2 for Mac OS X x86 (64-bit) (December 12, 2020)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"174fd2e4-2acd-4d0f-9be5-0be45759f74a"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 162, 3, 35, "Text",ExpressionUUID->"84484400-fadc-4bfe-b70f-cbb7aa6f4849"],
+Cell[CellGroupData[{
+Cell[745, 27, 205, 4, 30, "Input",ExpressionUUID->"51f502f1-0785-47b0-a32b-46e224bd3b2b"],
+Cell[953, 33, 158, 3, 34, "Output",ExpressionUUID->"17d6e644-0b16-40d5-90cd-deee0da6bb49"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1148, 41, 251, 5, 30, "Input",ExpressionUUID->"fc2b5d8c-5d9d-4a5b-b9d7-39f5719ea1d4"],
+Cell[1402, 48, 180, 3, 34, "Output",ExpressionUUID->"c9dc3f53-c9fb-4a13-9a65-dd890ef4b15f"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[1619, 56, 258, 5, 30, "Input",ExpressionUUID->"b5b48b2f-a555-4cb7-83b1-3548d9dd3aff"],
+Cell[1880, 63, 209, 4, 34, "Output",ExpressionUUID->"bf608e23-9ced-4a36-ab67-717fc5700918"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2126, 72, 204, 4, 30, "Input",ExpressionUUID->"7fe1cd3b-1b02-40c6-8a7b-5c938532432f"],
+Cell[2333, 78, 182, 3, 34, "Output",ExpressionUUID->"cacd1a67-1589-4da4-ae01-2995f5638eb3"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2552, 86, 208, 4, 30, "Input",ExpressionUUID->"675e3375-ac44-4ea7-a25b-6831347b6c03"],
+Cell[2763, 92, 160, 3, 34, "Output",ExpressionUUID->"e64b053b-82ba-400e-b216-996499f05dc3"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2960, 100, 200, 4, 30, "Input",ExpressionUUID->"515c0daf-6dc2-4778-ac86-bcbe993bafac"],
+Cell[3163, 106, 154, 3, 34, "Output",ExpressionUUID->"978949b0-9c7a-4d75-ab05-eb6eda87474d"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

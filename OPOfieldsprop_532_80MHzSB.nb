@@ -1,0 +1,2716 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 11.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[    117769,       2708]
+NotebookOptionsPosition[    114533,       2650]
+NotebookOutlinePosition[    114887,       2666]
+CellTagsIndexPosition[    114844,       2663]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[TextData[StyleBox["OPO Field Prop (532)", "Title"]], "Chapter",
+ CellChangeTimes->{{3.769900198043572*^9, 3.769900227843369*^9}, {
+   3.769900268476049*^9, 3.769900276969191*^9}, {3.769901318428791*^9, 
+   3.769901388128339*^9}, {3.769901436444388*^9, 3.769901507417078*^9}, 
+   3.769901634338662*^9, {3.7699017066796618`*^9, 3.7699017070138073`*^9}, {
+   3.769901740402405*^9, 3.769901865207746*^9}, {3.769901918997018*^9, 
+   3.769901960282072*^9}, {3.7699309577212152`*^9, 3.769931045176672*^9}, {
+   3.769931163404896*^9, 3.769931203653315*^9}, {3.7699312563358727`*^9, 
+   3.76993125698215*^9}, {3.76993131080834*^9, 3.769931365071515*^9}, {
+   3.769941682873783*^9, 3.769941700599937*^9}, {3.769942921457418*^9, 
+   3.769942927322543*^9}, {3.769943744983902*^9, 3.769943745951962*^9}, {
+   3.7699857408809443`*^9, 3.769985753215826*^9}, {3.769986124759313*^9, 
+   3.769986129014182*^9}, {3.773371292245883*^9, 3.773371317467469*^9}, {
+   3.778868203222889*^9, 
+   3.7788682125702333`*^9}},ExpressionUUID->"4093c439-fab5-4fb1-b438-\
+9a5f1bfce866"],
+
+Cell[BoxData[
+ RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}]], "Input",
+ CellChangeTimes->{{3.769900198043572*^9, 3.769900227843369*^9}, {
+   3.769900268476049*^9, 3.769900276969191*^9}, {3.769901318428791*^9, 
+   3.769901388128339*^9}, {3.769901436444388*^9, 3.769901507417078*^9}, 
+   3.769901634338662*^9, {3.7699017066796618`*^9, 3.7699017070138073`*^9}, {
+   3.769901740402405*^9, 3.769901865207746*^9}, {3.769901918997018*^9, 
+   3.769901960282072*^9}, {3.7699309577212152`*^9, 3.769931045176672*^9}, {
+   3.769931163404896*^9, 3.769931203653315*^9}, {3.7699312563358727`*^9, 
+   3.76993125698215*^9}, {3.76993131080834*^9, 3.769931365071515*^9}, {
+   3.769941682873783*^9, 3.7699417194536448`*^9}},
+ CellLabel->
+  "In[350]:=",ExpressionUUID->"fe8b8c0a-6089-47c5-a8d6-84de014c674f"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.778867928788826*^9, 3.7788679296004553`*^9}, {
+  3.7788679790188837`*^9, 3.778867979174678*^9}, {3.7788680140186443`*^9, 
+  3.778868016338331*^9}},
+ CellLabel->
+  "In[351]:=",ExpressionUUID->"45476107-77ea-46b0-85ce-b4794982f97a"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"R1", "=", "0.98"}], ";"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"for", " ", "red"}], ",", 
+    RowBox[{"testing", " ", "code", " ", "against", " ", 
+     RowBox[{"sheila", "'"}], "s", " ", "alog40500"}]}], 
+   "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"R2", "=", 
+    RowBox[{"0.99998293", "*", 
+     RowBox[{"(", 
+      RowBox[{"1", "-", "l"}], ")"}]}]}], ";"}], 
+  RowBox[{"(*", 
+   RowBox[{
+   "final", " ", "mirror", " ", "in", " ", "the", " ", "bowtie", " ", 
+    RowBox[{"path", ".", "E1800011"}]}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"R3", "=", "0.99998067"}], ";", 
+  RowBox[{"(*", 
+   RowBox[{"mirror", "#6"}], "*)"}], "\n", 
+  RowBox[{"R4", "=", "0.99998159"}], ";", 
+  RowBox[{"(*", 
+   RowBox[{"mirror", "#8"}], "*)"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"T1", "=", 
+   RowBox[{"1", "-", "R1"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"T2", "=", 
+   RowBox[{"1", "-", "R2"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"T3", "=", 
+   RowBox[{"1", "-", "R3"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"T4", "=", 
+    RowBox[{"1", "-", "R4"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"t1", "=", 
+   SqrtBox["T1"]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"t2", "=", 
+   SqrtBox["T2"]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"t3", "=", 
+   SqrtBox["T3"]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"t4", "=", 
+   SqrtBox["T4"]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"r1", "=", 
+   SqrtBox["R1"]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"r2", "=", 
+   SqrtBox["R2"]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"r3", "=", 
+   SqrtBox["R3"]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"r4", "=", 
+   SqrtBox["R4"]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    SubscriptBox["r", "all"], "=", " ", 
+    RowBox[{"r1", " ", "r2", " ", "r3", " ", "r4"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    SubscriptBox["\[Lambda]", "cr"], "=", 
+    RowBox[{"532", " ", 
+     SuperscriptBox["10", 
+      RowBox[{"-", "9"}]]}]}], ";"}], " "}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   SubscriptBox["f", "cr"], " ", "=", " ", "0"}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    SubscriptBox["f", "sb"], " ", "=", " ", 
+    RowBox[{"80", " ", 
+     SuperscriptBox["10", "6"]}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"c", "=", "299792458"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"L", " ", "=", " ", 
+   RowBox[{"2", "*", "0.175"}]}], ";", 
+  RowBox[{"(*", 
+   RowBox[{"cavity", " ", "length"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"FSR", " ", "=", " ", 
+   FractionBox["c", "L"]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"\[Gamma]", "=", "0.97"}], ";"}], " ", 
+  RowBox[{"(*", 
+   RowBox[{"modulation", " ", "depth"}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Pin", " ", "=", " ", "1.4"}], ";", " ", 
+  RowBox[{"(*", 
+   RowBox[{"input", " ", "power"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"Ein", " ", "=", " ", 
+   SqrtBox["Pin"]}], ";", " ", 
+  RowBox[{"(*", 
+   RowBox[{
+   "assuming", " ", "perfect", " ", "modematching", " ", "for", " ", "now"}], 
+   "*)"}], "\[IndentingNewLine]"}]}], "Input",
+ CellChangeTimes->{{3.769900198043572*^9, 3.769900227843369*^9}, {
+   3.769900268476049*^9, 3.769900276969191*^9}, {3.769901318428791*^9, 
+   3.769901388128339*^9}, {3.769901436444388*^9, 3.769901507417078*^9}, 
+   3.769901634338662*^9, {3.7699017066796618`*^9, 3.7699017070138073`*^9}, {
+   3.769901740402405*^9, 3.769901865207746*^9}, {3.769901918997018*^9, 
+   3.769901960282072*^9}, {3.7699309577212152`*^9, 3.769931045176672*^9}, {
+   3.769931163404896*^9, 3.769931203653315*^9}, {3.7699312563358727`*^9, 
+   3.76993125698215*^9}, {3.76993131080834*^9, 3.769931359707757*^9}, {
+   3.7699314522446833`*^9, 3.7699314857282476`*^9}, {3.769931996153604*^9, 
+   3.769932022878265*^9}, {3.7699360341463614`*^9, 3.769936072846292*^9}, 
+   3.769936220979351*^9, {3.769942746190793*^9, 3.7699427724730797`*^9}, {
+   3.76994281198454*^9, 3.769942814455928*^9}, {3.769942948474194*^9, 
+   3.769942951188257*^9}, {3.7699435379406443`*^9, 3.769943539829124*^9}, {
+   3.769985769821834*^9, 3.769985774970793*^9}, {3.773450911905978*^9, 
+   3.7734509133882513`*^9}, {3.778864746932795*^9, 3.7788647481078453`*^9}, {
+   3.7788651517119417`*^9, 3.778865152459396*^9}, {3.778865187495582*^9, 
+   3.778865191933666*^9}, {3.778867601712326*^9, 3.778867632728592*^9}, {
+   3.7788677366139917`*^9, 3.7788677405644007`*^9}, {3.778867873584793*^9, 
+   3.7788679031078663`*^9}, {3.778868271666965*^9, 3.778868272780014*^9}, {
+   3.778868543255*^9, 3.778868562526938*^9}, {3.778868748187603*^9, 
+   3.7788687504208307`*^9}},
+ CellLabel->
+  "In[352]:=",ExpressionUUID->"927c012d-42d9-4e2a-babe-19e1be8bfdfa"],
+
+Cell[TextData[StyleBox["Define E", "Section"]], "Text",
+ CellChangeTimes->{{3.778864858369081*^9, 
+  3.778864862125122*^9}},ExpressionUUID->"ac3efd97-c77d-4ac1-bc58-\
+8e92304cee64"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   SubscriptBox["Ecirc", "cr"], " ", ":=", " ", 
+   FractionBox[
+    RowBox[{"Ein", " ", "t1"}], 
+    RowBox[{"1", "-", 
+     RowBox[{"r1", " ", "r2", " ", 
+      SuperscriptBox["E", 
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "I", "*", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"Pi", "*", 
+           FractionBox[
+            SubscriptBox["f", "cr"], "FSR"]}], " ", "+", " ", 
+          RowBox[{"2", "*", "Pi", "*", 
+           FractionBox["\[Delta]l", 
+            SubscriptBox["\[Lambda]", "cr"]]}]}], ")"}]}]]}]}]]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   SubscriptBox["Ecirc", "psb"], " ", ":=", " ", 
+   FractionBox[
+    RowBox[{"I", " ", 
+     FractionBox["\[Gamma]", "2"], "  ", "Ein", " ", "t1"}], 
+    RowBox[{"1", "-", 
+     RowBox[{"r1", " ", "r2", " ", 
+      SuperscriptBox["E", 
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "I", "*", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"Pi", "*", 
+           FractionBox[
+            SubscriptBox["f", "sb"], "FSR"]}], " ", "+", " ", 
+          RowBox[{"2", "*", "Pi", "*", 
+           FractionBox["\[Delta]l", 
+            SubscriptBox["\[Lambda]", "cr"]]}]}], ")"}]}]]}]}]]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   SubscriptBox["Ecirc", "nsb"], " ", ":=", " ", 
+   FractionBox[
+    RowBox[{"I", " ", 
+     FractionBox["\[Gamma]", "2"], "  ", "Ein", " ", "t1"}], 
+    RowBox[{"1", "-", 
+     RowBox[{"r1", " ", "r2", " ", 
+      SuperscriptBox["E", 
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "I", "*", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"Pi", "*", 
+           FractionBox[
+            RowBox[{"-", 
+             SubscriptBox["f", "sb"]}], "FSR"]}], " ", "+", " ", 
+          RowBox[{"2", "*", "Pi", "*", 
+           FractionBox["\[Delta]l", 
+            SubscriptBox["\[Lambda]", "cr"]]}]}], ")"}]}]]}]}]]}], 
+  ";"}]}], "Input",
+ CellChangeTimes->{{3.7699314180823298`*^9, 3.769931439948785*^9}, {
+   3.7699318130288343`*^9, 3.769931865122014*^9}, {3.769931910915259*^9, 
+   3.769931993618259*^9}, {3.769932027377055*^9, 3.769932088685511*^9}, {
+   3.7699321243620996`*^9, 3.769932212081213*^9}, {3.769932297435068*^9, 
+   3.7699323801028557`*^9}, {3.769932453420803*^9, 3.769932471919836*^9}, {
+   3.769934874000924*^9, 3.769934917487759*^9}, {3.7699350446139708`*^9, 
+   3.769935143419922*^9}, {3.769935919231654*^9, 3.769935925120187*^9}, {
+   3.769936739137138*^9, 3.7699367535762463`*^9}, 3.769941330723007*^9, {
+   3.769941641382824*^9, 3.7699416496732283`*^9}, {3.769943625994025*^9, 
+   3.769943688454097*^9}, {3.7699437268813133`*^9, 3.7699437271223173`*^9}, {
+   3.7699437924187813`*^9, 3.769943798196838*^9}, {3.769943834816066*^9, 
+   3.769943838546484*^9}, {3.7788649222775297`*^9, 3.778864935395206*^9}, {
+   3.778868046027816*^9, 3.778868076802497*^9}},
+ CellLabel->
+  "In[374]:=",ExpressionUUID->"84afa6ca-c530-4309-8a99-e93e030e1f5d"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   SubscriptBox["Etrans", "cr"], " ", ":=", " ", 
+   FractionBox[
+    RowBox[{"Ein", " ", "t1", " ", "t2", " ", 
+     SuperscriptBox["E", 
+      RowBox[{
+       RowBox[{"-", "I"}], "*", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Pi", "*", 
+          FractionBox[
+           SubscriptBox["f", "cr"], "FSR"]}], " ", "+", " ", 
+         RowBox[{"2", "*", "Pi", "*", 
+          FractionBox["\[Delta]l", 
+           SubscriptBox["\[Lambda]", "cr"]]}]}], ")"}]}]]}], 
+    RowBox[{"1", "-", 
+     RowBox[{"r1", " ", "r1", " ", 
+      SuperscriptBox["E", 
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "I", "*", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"Pi", "*", 
+           FractionBox[
+            SubscriptBox["f", "cr"], "FSR"]}], " ", "+", " ", 
+          RowBox[{"2", "*", "Pi", "*", 
+           FractionBox["\[Delta]l", 
+            SubscriptBox["\[Lambda]", "cr"]]}]}], ")"}]}]]}]}]]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   SubscriptBox["Etrans", "psb"], " ", ":=", " ", 
+   FractionBox[
+    RowBox[{"I", " ", 
+     FractionBox["\[Gamma]", "2"], "  ", "Ein", " ", "t1", " ", "t2", " ", 
+     SuperscriptBox["E", 
+      RowBox[{
+       RowBox[{"-", "I"}], "*", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Pi", "*", 
+          FractionBox[
+           SubscriptBox["f", "sb"], "FSR"]}], " ", "+", " ", 
+         RowBox[{"2", "*", "Pi", "*", 
+          FractionBox["\[Delta]l", 
+           SubscriptBox["\[Lambda]", "cr"]]}]}], ")"}]}]]}], 
+    RowBox[{"1", "-", 
+     RowBox[{"r1", " ", "r1", " ", 
+      SuperscriptBox["E", 
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "I", "*", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"Pi", "*", 
+           FractionBox[
+            SubscriptBox["f", "sb"], "FSR"]}], " ", "+", " ", 
+          RowBox[{"2", "*", "Pi", "*", 
+           FractionBox["\[Delta]l", 
+            SubscriptBox["\[Lambda]", "cr"]]}]}], ")"}]}]]}]}]]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   SubscriptBox["Etrans", "nsb"], " ", ":=", " ", 
+   FractionBox[
+    RowBox[{"I", " ", 
+     FractionBox["\[Gamma]", "2"], "  ", "Ein", " ", "t1", " ", "t2", " ", 
+     SuperscriptBox["E", 
+      RowBox[{
+       RowBox[{"-", "I"}], "*", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Pi", "*", 
+          FractionBox[
+           RowBox[{"-", 
+            SubscriptBox["f", "sb"]}], "FSR"]}], " ", "+", " ", 
+         RowBox[{"2", "*", "Pi", "*", 
+          FractionBox["\[Delta]l", 
+           SubscriptBox["\[Lambda]", "cr"]]}]}], ")"}]}]]}], 
+    RowBox[{"1", "-", 
+     RowBox[{"r1", " ", "r1", " ", 
+      SuperscriptBox["E", 
+       RowBox[{
+        RowBox[{"-", "2"}], "*", "I", "*", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"Pi", "*", 
+           FractionBox[
+            RowBox[{"-", 
+             SubscriptBox["f", "sb"]}], "FSR"]}], " ", "+", " ", 
+          RowBox[{"2", "*", "Pi", "*", 
+           FractionBox["\[Delta]l", 
+            SubscriptBox["\[Lambda]", "cr"]]}]}], ")"}]}]]}]}]]}], 
+  ";"}]}], "Input",
+ CellChangeTimes->{{3.7699314180823298`*^9, 3.769931439948785*^9}, {
+   3.7699318130288343`*^9, 3.769931865122014*^9}, {3.769931910915259*^9, 
+   3.769931993618259*^9}, {3.769932027377055*^9, 3.769932088685511*^9}, {
+   3.7699321243620996`*^9, 3.769932212081213*^9}, {3.769932297435068*^9, 
+   3.7699323801028557`*^9}, {3.769932453420803*^9, 3.769932471919836*^9}, {
+   3.769934874000924*^9, 3.769934917487759*^9}, {3.7699350446139708`*^9, 
+   3.769935143419922*^9}, {3.769935919231654*^9, 3.769935925120187*^9}, {
+   3.769936739137138*^9, 3.7699367535762463`*^9}, 3.769941330723007*^9, {
+   3.769941641382824*^9, 3.7699416496732283`*^9}, {3.769943625994025*^9, 
+   3.769943688454097*^9}, {3.7699437268813133`*^9, 3.7699437271223173`*^9}, {
+   3.7699437924187813`*^9, 3.769943798196838*^9}, {3.769943834816066*^9, 
+   3.7699438608613577`*^9}, {3.769944871630114*^9, 3.769944893273542*^9}, {
+   3.7699449249635363`*^9, 3.7699449458766403`*^9}, 3.76994500889942*^9, 
+   3.7788650058973427`*^9, {3.7788680785284023`*^9, 3.778868082566918*^9}},
+ CellLabel->
+  "In[377]:=",ExpressionUUID->"60d6c7aa-69b5-4f24-82e4-90d4d98e64f2"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   SubscriptBox["Erefl", "cr"], ":=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "r1"}], " ", "Ein"}], " ", "+", " ", 
+    RowBox[{"t1", " ", "r2", " ", 
+     SubscriptBox["Ecirc", "cr"], " ", 
+     SuperscriptBox["E", 
+      RowBox[{
+       RowBox[{"-", "2"}], "*", "I", "*", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Pi", "*", 
+          FractionBox[
+           SubscriptBox["f", "cr"], "FSR"]}], " ", "+", " ", 
+         RowBox[{"2", "*", "Pi", "*", 
+          FractionBox["\[Delta]l", 
+           SubscriptBox["\[Lambda]", "cr"]]}]}], ")"}]}]]}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   SubscriptBox["Erefl", "psb"], ":=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "I"}], " ", 
+     FractionBox["\[Gamma]", "2"], "  ", "r1", " ", "Ein"}], " ", "+", " ", 
+    RowBox[{"t1", " ", "r2", " ", 
+     SubscriptBox["Ecirc", "psb"], " ", 
+     SuperscriptBox["E", 
+      RowBox[{
+       RowBox[{"-", "2"}], "*", "I", "*", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Pi", "*", 
+          FractionBox[
+           SubscriptBox["f", "sb"], "FSR"]}], " ", "+", " ", 
+         RowBox[{"2", "*", "Pi", "*", 
+          FractionBox["\[Delta]l", 
+           SubscriptBox["\[Lambda]", "cr"]]}]}], ")"}]}]]}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   SubscriptBox["Erefl", "nsb"], ":=", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "I"}], " ", 
+     FractionBox["\[Gamma]", "2"], "  ", "r1", " ", "Ein"}], " ", "+", " ", 
+    RowBox[{"t1", " ", "r2", " ", 
+     SubscriptBox["Ecirc", "nsb"], " ", 
+     SuperscriptBox["E", 
+      RowBox[{
+       RowBox[{"-", "2"}], "*", "I", "*", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Pi", "*", 
+          FractionBox[
+           RowBox[{"-", 
+            SubscriptBox["f", "sb"]}], "FSR"]}], " ", "+", " ", 
+         RowBox[{"2", "*", "Pi", "*", 
+          FractionBox["\[Delta]l", 
+           SubscriptBox["\[Lambda]", "cr"]]}]}], ")"}]}]]}]}]}], 
+  ";"}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{3.7699314180823298`*^9, 3.769931439948785*^9}, {
+   3.7699318130288343`*^9, 3.769931865122014*^9}, {3.769931910915259*^9, 
+   3.769931993618259*^9}, {3.769932027377055*^9, 3.769932088685511*^9}, {
+   3.7699321243620996`*^9, 3.769932212081213*^9}, {3.769932297435068*^9, 
+   3.7699323801028557`*^9}, {3.769932453420803*^9, 3.769932471919836*^9}, {
+   3.769934874000924*^9, 3.769934917487759*^9}, {3.7699350446139708`*^9, 
+   3.769935143419922*^9}, {3.769935919231654*^9, 3.769935925120187*^9}, {
+   3.769936739137138*^9, 3.7699367535762463`*^9}, 3.769941330723007*^9, {
+   3.769941641382824*^9, 3.7699416496732283`*^9}, {3.769943625994025*^9, 
+   3.769943688454097*^9}, {3.7699437268813133`*^9, 3.7699437271223173`*^9}, {
+   3.7699437924187813`*^9, 3.769943798196838*^9}, {3.769943834816066*^9, 
+   3.769943863470866*^9}, {3.769945015285817*^9, 3.7699450896410027`*^9}, {
+   3.769945143231742*^9, 3.769945167864299*^9}, {3.778865009386903*^9, 
+   3.77886501735563*^9}, {3.778868084736802*^9, 3.778868088135523*^9}},
+ CellLabel->
+  "In[380]:=",ExpressionUUID->"7efafbe1-b7ce-46ef-b9d2-b73342208572"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"define", " ", "P"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     SubscriptBox["P", "circ"], " ", ":=", " ", 
+     RowBox[{
+      SubscriptBox["Ecirc", "cr"], " ", 
+      RowBox[{
+       SubscriptBox["Ecirc", "cr"], "\[Conjugate]"}]}]}], " ", ";"}], " ", 
+   RowBox[{"(*", 
+    RowBox[{"sb", " ", "negligible"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     SubscriptBox["P", "trans"], " ", ":=", " ", 
+     RowBox[{
+      RowBox[{
+       SubscriptBox["Etrans", "cr"], " ", 
+       RowBox[{
+        SubscriptBox["Etrans", "cr"], "\[Conjugate]"}]}], " ", "+", " ", 
+      RowBox[{
+       SubscriptBox["Etrans", "psb"], " ", 
+       RowBox[{
+        SubscriptBox["Etrans", "psb"], "\[Conjugate]"}]}], " ", "+", " ", 
+      RowBox[{
+       SubscriptBox["Etrans", "nsb"], " ", 
+       RowBox[{
+        SubscriptBox["Etrans", "nsb"], "\[Conjugate]"}]}]}]}], ";"}], "  ", 
+   RowBox[{"(*", 
+    RowBox[{"one", " ", "sb", " ", "for", " ", "now"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     SubscriptBox["P", "refl"], " ", ":=", " ", 
+     RowBox[{
+      RowBox[{
+       SubscriptBox["Erefl", "cr"], " ", 
+       RowBox[{
+        SubscriptBox["Erefl", "cr"], "\[Conjugate]"}]}], " ", "+", " ", 
+      RowBox[{
+       SubscriptBox["Erefl", "psb"], " ", 
+       RowBox[{
+        SubscriptBox["Erefl", "psb"], "\[Conjugate]"}]}], " ", "+", " ", 
+      RowBox[{
+       SubscriptBox["Erefl", "nsb"], " ", 
+       RowBox[{
+        SubscriptBox["Erefl", "nsb"], "\[Conjugate]"}]}]}]}], " ", ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     SubscriptBox["P", "RF"], ":=", " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        SubscriptBox["Erefl", "cr"], "\[Conjugate]"}], " ", 
+       SubscriptBox["Erefl", "nsb"]}], "+", " ", 
+      RowBox[{
+       SubscriptBox["Erefl", "cr"], " ", 
+       RowBox[{
+        SubscriptBox["Erefl", "psb"], "\[Conjugate]"}]}]}]}], ";"}], 
+   "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{3.769935176689794*^9, 3.769935374239366*^9}, {
+   3.769935884020899*^9, 3.7699358867048407`*^9}, {3.769935940074511*^9, 
+   3.76993594959715*^9}, {3.769935990574196*^9, 3.769935996493354*^9}, {
+   3.7699361052029457`*^9, 3.7699361723722277`*^9}, {3.769936758299655*^9, 
+   3.76993676492758*^9}, {3.769936852225737*^9, 3.769936867577503*^9}, {
+   3.769941339761346*^9, 3.769941341454603*^9}, {3.769941539937644*^9, 
+   3.7699415437449293`*^9}, {3.7699452467230387`*^9, 3.769945286690934*^9}, {
+   3.769945371295877*^9, 3.769945418140438*^9}, {3.769945480580599*^9, 
+   3.769945485576213*^9}, {3.769945552808963*^9, 3.769945579734253*^9}, {
+   3.769945634686789*^9, 3.769945740785158*^9}, {3.769945959670905*^9, 
+   3.7699459631139174`*^9}, {3.76994610320242*^9, 3.769946111244567*^9}, {
+   3.769985840471806*^9, 3.769985845355135*^9}, {3.7699858896690063`*^9, 
+   3.769985901353465*^9}, {3.769985942756854*^9, 3.76998594919149*^9}, {
+   3.7699860224073353`*^9, 3.769986063520669*^9}, 3.773450986483181*^9, {
+   3.778865033232115*^9, 3.778865046303054*^9}, {3.778868091936514*^9, 
+   3.778868097853046*^9}},
+ CellLabel->
+  "In[383]:=",ExpressionUUID->"7c3fee0b-fb21-4fc6-9649-a2afb79b4335"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{
+    SubscriptBox["P", "circ"], "/.", " ", 
+    RowBox[{"\[Delta]l", "\[Rule]", "0"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"l", ",", " ", "0", ",", " ", "1"}], "}"}], ",", " ", 
+   RowBox[{"PlotRange", " ", "\[Rule]", " ", "Full"}], ",", " ", 
+   RowBox[{"Frame", " ", "\[Rule]", " ", "True"}], ",", " ", 
+   RowBox[{"GridLines", "\[Rule]", "Automatic"}], ",", " ", 
+   RowBox[{"FrameStyle", "\[Rule]", " ", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"16", ",", "Bold"}], "]"}]}], ",", 
+   RowBox[{"FrameLabel", " ", "\[Rule]", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Cavity", " ", 
+       RowBox[{"Detuning", " ", "[", "m", "]"}]}], ",", "W"}], "}"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"Arg", "[", 
+    SubscriptBox["Ecirc", "cr"], "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"\[Delta]l", ",", " ", 
+     RowBox[{
+      RowBox[{"-", "3"}], " ", 
+      SuperscriptBox["10", 
+       RowBox[{"-", "8"}]]}], ",", " ", 
+     RowBox[{"3", " ", 
+      SuperscriptBox["10", 
+       RowBox[{"-", "8"}]]}]}], "}"}], " ", ",", " ", 
+   RowBox[{"PlotRange", " ", "\[Rule]", " ", "Full"}], ",", " ", 
+   RowBox[{"Frame", " ", "\[Rule]", " ", "True"}], ",", " ", 
+   RowBox[{"GridLines", "\[Rule]", "Automatic"}], ",", " ", 
+   RowBox[{"FrameStyle", "\[Rule]", " ", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"16", ",", "Bold"}], "]"}]}], ",", 
+   RowBox[{"FrameLabel", " ", "\[Rule]", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Cavity", " ", 
+       RowBox[{"Detuning", " ", "[", "m", "]"}]}], ",", 
+      RowBox[{"Phase", "[", "rad", "]"}]}], "}"}]}]}], 
+  "]"}], "\[IndentingNewLine]"}], "Input",
+ InitializationCell->True,
+ CellChangeTimes->{{3.769935706268762*^9, 3.7699357074027567`*^9}, {
+  3.769935742039843*^9, 3.769935858553563*^9}, {3.769936180924526*^9, 
+  3.76993618143062*^9}, {3.7699367964218407`*^9, 3.769936804724354*^9}, {
+  3.769936905378018*^9, 3.769936906755577*^9}, {3.7699369481657743`*^9, 
+  3.769937029887414*^9}, {3.769937094861987*^9, 3.7699370953894*^9}, {
+  3.769937499010063*^9, 3.769937531220603*^9}, {3.76994129987885*^9, 
+  3.7699413206097*^9}, {3.7699413506915293`*^9, 3.7699413542851477`*^9}, {
+  3.773371273330377*^9, 3.7733712769816017`*^9}, {3.773451157250491*^9, 
+  3.773451198310718*^9}, {3.773451229990508*^9, 3.773451370116379*^9}, {
+  3.77345140193611*^9, 3.7734514606713963`*^9}, {3.773451522054448*^9, 
+  3.773451526529776*^9}, {3.773451794939911*^9, 3.773451801365221*^9}, {
+  3.778868294921836*^9, 3.7788684321208467`*^9}},
+ CellLabel->
+  "In[387]:=",ExpressionUUID->"d9674e63-c24d-4a3a-a9f1-80440e4a45f3"],
+
+Cell[BoxData[
+ GraphicsBox[{{{}, {}, 
+    TagBox[
+     {RGBColor[0.368417, 0.506779, 0.709798], AbsoluteThickness[1.6], Opacity[
+      1.], LineBox[CompressedData["
+1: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
+p378/UsA3T2fZvbCRPgfYbEHsA==
+       "]]},
+     Annotation[#, "Charting`Private`Tag$23824#1"]& ]}, {}, {}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0.028007921208644412`},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox["W", TraditionalForm], None}, {
+     FormBox[
+      RowBox[{"Cavity", " ", 
+        RowBox[{"Detuning", "(", "m", ")"}]}], TraditionalForm], None}},
+  FrameStyle->Directive[16, Bold],
+  FrameTicks->FrontEndValueCache[{{Automatic, 
+      Charting`ScaledFrameTicks[{Identity, Identity}]}, {Automatic, 
+      Charting`ScaledFrameTicks[{Identity, Identity}]}}, {{Automatic, {{0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {50., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {100., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {150., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {200., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {250., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-50., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-40., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-30., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-20., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-10., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {10., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {20., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {30., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {40., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {60., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {70., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {80., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {90., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {110., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {120., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {130., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {140., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {160., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {170., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {180., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {190., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {210., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {220., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {230., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {240., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {260., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {270., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {280., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {290., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {300., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}, {Automatic, {{0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.6, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.15, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.05, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.05, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.15, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.25, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.35, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.45, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.55, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.65, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.7, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.75, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.85, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.95, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.05, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.15, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}}],
+  GridLines->{Automatic, Automatic},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImagePadding->All,
+  Method->{
+   "DefaultBoundaryStyle" -> Automatic, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "ScalingFunctions" -> None, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotRange->{{0, 1}, {0.028007921208644412`, 276.7268995296681}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.05], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{{3.773451410284875*^9, 3.7734514609911823`*^9}, 
+   3.773451527070963*^9, 3.773451801739826*^9, 3.77886507826425*^9, 
+   3.7788651286275997`*^9, 3.7788651709605227`*^9, 3.7788652142805557`*^9, 
+   3.778868111470244*^9, 3.7788682813996353`*^9, 3.778868440711898*^9, 
+   3.778868564881454*^9, 3.77886875444248*^9},
+ CellLabel->
+  "Out[387]=",ExpressionUUID->"3e473036-0d12-448d-819b-5da20b287a22"],
+
+Cell[BoxData[
+ GraphicsBox[{{}, {}, {}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox[
+      RowBox[{"Phase", "(", "rad", ")"}], TraditionalForm], None}, {
+     FormBox[
+      RowBox[{"Cavity", " ", 
+        RowBox[{"Detuning", "(", "m", ")"}]}], TraditionalForm], None}},
+  FrameStyle->Directive[16, Bold],
+  FrameTicks->FrontEndValueCache[{{Automatic, 
+      Charting`ScaledFrameTicks[{Identity, Identity}]}, {Automatic, 
+      Charting`ScaledFrameTicks[{Identity, Identity}]}}, {{Automatic, {{-1., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.7, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.6, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.6, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.7, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}, {Automatic, {{-3.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-4.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-8.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-6.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-4.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {4.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {6.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {8.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {4.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}}],
+  GridLines->{Automatic, Automatic},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImagePadding->All,
+  Method->{
+   "DefaultBoundaryStyle" -> Automatic, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "ScalingFunctions" -> None, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotRange->NCache[{{
+      Rational[-3, 100000000], 
+      Rational[3, 100000000]}, {0., 0.}}, {{-3.*^-8, 3.*^-8}, {0., 0.}}],
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.05], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{{3.773451410284875*^9, 3.7734514609911823`*^9}, 
+   3.773451527070963*^9, 3.773451801739826*^9, 3.77886507826425*^9, 
+   3.7788651286275997`*^9, 3.7788651709605227`*^9, 3.7788652142805557`*^9, 
+   3.778868111470244*^9, 3.7788682813996353`*^9, 3.778868440711898*^9, 
+   3.778868564881454*^9, 3.778868754523984*^9},
+ CellLabel->
+  "Out[388]=",ExpressionUUID->"0b225371-5c4f-4d6c-8cad-11184312b454"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   SubscriptBox["P", "trans"], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"\[Delta]l", ",", " ", 
+     RowBox[{
+      RowBox[{"-", "3"}], " ", 
+      SuperscriptBox["10", 
+       RowBox[{"-", "8"}]]}], ",", " ", 
+     RowBox[{"3", " ", 
+      SuperscriptBox["10", 
+       RowBox[{"-", "8"}]]}]}], "}"}], ",", " ", 
+   RowBox[{"PlotRange", " ", "\[Rule]", " ", "Full"}], " ", ",", " ", 
+   RowBox[{"Frame", " ", "\[Rule]", " ", "True"}], ",", " ", 
+   RowBox[{"GridLines", "\[Rule]", "Automatic"}], ",", " ", 
+   RowBox[{"FrameStyle", "\[Rule]", " ", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"16", ",", "Bold"}], "]"}]}], ",", 
+   RowBox[{"FrameLabel", " ", "\[Rule]", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Cavity", " ", 
+       RowBox[{"Detuning", " ", "[", "m", "]"}]}], ",", "W"}], "}"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"Arg", "[", 
+    SubscriptBox["Etrans", "cr"], "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"\[Delta]l", ",", " ", 
+     RowBox[{
+      RowBox[{"-", "3"}], " ", 
+      SuperscriptBox["10", 
+       RowBox[{"-", "8"}]]}], ",", " ", 
+     RowBox[{"3", " ", 
+      SuperscriptBox["10", 
+       RowBox[{"-", "8"}]]}]}], "}"}], " ", ",", " ", 
+   RowBox[{"PlotRange", " ", "\[Rule]", " ", "Full"}], ",", " ", 
+   RowBox[{"Frame", " ", "\[Rule]", " ", "True"}], ",", " ", 
+   RowBox[{"GridLines", "\[Rule]", "Automatic"}], ",", " ", 
+   RowBox[{"FrameStyle", "\[Rule]", " ", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"16", ",", "Bold"}], "]"}]}], ",", 
+   RowBox[{"FrameLabel", " ", "\[Rule]", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Cavity", " ", 
+       RowBox[{"Detuning", " ", "[", "m", "]"}]}], ",", 
+      RowBox[{"Phase", "[", "rad", "]"}]}], "}"}]}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.773451734186697*^9, 3.7734517888476877`*^9}},
+ CellLabel->
+  "In[389]:=",ExpressionUUID->"a2a83f9a-1aef-4081-92ad-106527233c09"],
+
+Cell[BoxData[
+ GraphicsBox[{{}, {}, {}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox["W", TraditionalForm], None}, {
+     FormBox[
+      RowBox[{"Cavity", " ", 
+        RowBox[{"Detuning", "(", "m", ")"}]}], TraditionalForm], None}},
+  FrameStyle->Directive[16, Bold],
+  FrameTicks->FrontEndValueCache[{{Automatic, 
+      Charting`ScaledFrameTicks[{Identity, Identity}]}, {Automatic, 
+      Charting`ScaledFrameTicks[{Identity, Identity}]}}, {{Automatic, {{-1., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.7, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.6, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.6, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.7, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}, {Automatic, {{-3.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-4.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-8.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-6.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-4.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {4.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {6.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {8.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {4.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}}],
+  GridLines->{Automatic, Automatic},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImagePadding->All,
+  Method->{
+   "DefaultBoundaryStyle" -> Automatic, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "ScalingFunctions" -> None, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotRange->NCache[{{
+      Rational[-3, 100000000], 
+      Rational[3, 100000000]}, {0., 0.}}, {{-3.*^-8, 3.*^-8}, {0., 0.}}],
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.05], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{{3.773451753024131*^9, 3.773451789439765*^9}, 
+   3.7788651781801147`*^9, 3.778865214538925*^9, 3.778868281584741*^9, 
+   3.778868565062645*^9, 3.778868754630395*^9},
+ CellLabel->
+  "Out[389]=",ExpressionUUID->"7a30a50d-0570-4d89-a8c3-99e2a1f7bd2d"],
+
+Cell[BoxData[
+ GraphicsBox[{{}, {}, {}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox[
+      RowBox[{"Phase", "(", "rad", ")"}], TraditionalForm], None}, {
+     FormBox[
+      RowBox[{"Cavity", " ", 
+        RowBox[{"Detuning", "(", "m", ")"}]}], TraditionalForm], None}},
+  FrameStyle->Directive[16, Bold],
+  FrameTicks->FrontEndValueCache[{{Automatic, 
+      Charting`ScaledFrameTicks[{Identity, Identity}]}, {Automatic, 
+      Charting`ScaledFrameTicks[{Identity, Identity}]}}, {{Automatic, {{-1., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.7, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.6, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.6, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.7, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}, {Automatic, {{-3.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-4.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-8.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-6.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-4.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {4.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {6.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {8.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {4.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}}],
+  GridLines->{Automatic, Automatic},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImagePadding->All,
+  Method->{
+   "DefaultBoundaryStyle" -> Automatic, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "ScalingFunctions" -> None, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotRange->NCache[{{
+      Rational[-3, 100000000], 
+      Rational[3, 100000000]}, {0., 0.}}, {{-3.*^-8, 3.*^-8}, {0., 0.}}],
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.05], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{{3.773451753024131*^9, 3.773451789439765*^9}, 
+   3.7788651781801147`*^9, 3.778865214538925*^9, 3.778868281584741*^9, 
+   3.778868565062645*^9, 3.7788687547239532`*^9},
+ CellLabel->
+  "Out[390]=",ExpressionUUID->"f7aec5d6-f4b2-478c-a913-8609a876e185"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Plot", "[", 
+   RowBox[{
+    RowBox[{"Re", "[", 
+     SubscriptBox["P", "RF"], "]"}], ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"\[Delta]l", ",", " ", 
+      RowBox[{
+       RowBox[{"-", "3"}], " ", 
+       SuperscriptBox["10", 
+        RowBox[{"-", "8"}]]}], ",", " ", 
+      RowBox[{"3", " ", 
+       SuperscriptBox["10", 
+        RowBox[{"-", "8"}]]}]}], "}"}], " ", ",", " ", 
+    RowBox[{"PlotRange", " ", "\[Rule]", " ", "Full"}], ",", " ", 
+    RowBox[{"Frame", " ", "\[Rule]", " ", "True"}], ",", " ", 
+    RowBox[{"GridLines", "\[Rule]", "Automatic"}], ",", " ", 
+    RowBox[{"FrameStyle", "\[Rule]", " ", 
+     RowBox[{"Directive", "[", 
+      RowBox[{"16", ",", "Bold"}], "]"}]}], ",", 
+    RowBox[{"FrameLabel", " ", "\[Rule]", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Cavity", " ", 
+        RowBox[{"Detuning", " ", "[", "m", "]"}]}], ",", "W"}], "}"}]}], ",", 
+    " ", 
+    RowBox[{
+    "PlotLegends", " ", "\[Rule]", " ", "\"\<OPO Error Signal\>\""}]}], "]"}],
+   "\[IndentingNewLine]"}]], "Input",
+ CellChangeTimes->{{3.769941480798477*^9, 3.769941488038479*^9}, {
+  3.7699860814489813`*^9, 3.7699861100118303`*^9}, {3.7734514934384127`*^9, 
+  3.7734515136047497`*^9}, {3.773451561512887*^9, 3.773451591234035*^9}, {
+  3.773451639711434*^9, 3.77345164209513*^9}, {3.773451770944598*^9, 
+  3.773451771339179*^9}},
+ CellLabel->
+  "In[391]:=",ExpressionUUID->"fdd67361-7747-4fd1-b244-4bd1fc80bf8b"],
+
+Cell[BoxData[
+ TemplateBox[{
+  GraphicsBox[{{}, {}, {}}, {
+    DisplayFunction -> Identity, Ticks -> {Automatic, Automatic}, 
+     AxesOrigin -> {0, 0}, FrameTicks -> {{Automatic, 
+        Charting`ScaledFrameTicks[{Identity, Identity}]}, {Automatic, 
+        Charting`ScaledFrameTicks[{Identity, Identity}]}}, 
+     GridLines -> {Automatic, Automatic}, DisplayFunction -> Identity, 
+     PlotRangePadding -> {{
+        Scaled[0.02], 
+        Scaled[0.02]}, {
+        Scaled[0.05], 
+        Scaled[0.05]}}, PlotRangeClipping -> True, ImagePadding -> All, 
+     DisplayFunction -> Identity, AspectRatio -> 
+     NCache[GoldenRatio^(-1), 0.6180339887498948], Axes -> {True, True}, 
+     AxesLabel -> {None, None}, AxesOrigin -> {0, 0}, DisplayFunction :> 
+     Identity, Frame -> {{True, True}, {True, True}}, FrameLabel -> {{
+        FormBox["W", TraditionalForm], None}, {
+        FormBox[
+         RowBox[{"Cavity", " ", 
+           RowBox[{"Detuning", "(", "m", ")"}]}], TraditionalForm], None}}, 
+     FrameStyle -> Directive[16, Bold], 
+     FrameTicks -> {{Automatic, Automatic}, {Automatic, Automatic}}, 
+     GridLines -> {Automatic, Automatic}, GridLinesStyle -> Directive[
+       GrayLevel[0.5, 0.4]], 
+     Method -> {
+      "DefaultBoundaryStyle" -> Automatic, "DefaultMeshStyle" -> 
+       AbsolutePointSize[6], "ScalingFunctions" -> None, 
+       "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+           (Identity[#]& )[
+            Part[#, 1]], 
+           (Identity[#]& )[
+            Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+           (Identity[#]& )[
+            Part[#, 1]], 
+           (Identity[#]& )[
+            Part[#, 2]]}& )}}, PlotRange -> NCache[{{
+         Rational[-3, 100000000], 
+         Rational[3, 100000000]}, {0., 0.}}, {{-3.*^-8, 3.*^-8}, {0., 0.}}], 
+     PlotRangeClipping -> True, PlotRangePadding -> {{
+        Scaled[0.02], 
+        Scaled[0.02]}, {
+        Scaled[0.02], 
+        Scaled[0.02]}}, Ticks -> {Automatic, Automatic}}],FormBox[
+    FormBox["\"OPO Error Signal\"", TraditionalForm], TraditionalForm]},
+  "Legended",
+  DisplayFunction->(GridBox[{{
+      TagBox[
+       ItemBox[
+        PaneBox[
+         TagBox[#, "SkipImageSizeLevel"], Alignment -> {Center, Baseline}, 
+         BaselinePosition -> Baseline], DefaultBaseStyle -> "Labeled"], 
+       "SkipImageSizeLevel"], 
+      ItemBox[#2, DefaultBaseStyle -> "LabeledLabel"]}}, 
+    GridBoxAlignment -> {"Columns" -> {{Center}}, "Rows" -> {{Center}}}, 
+    AutoDelete -> False, GridBoxItemSize -> Automatic, 
+    BaselinePosition -> {1, 1}]& ),
+  Editable->True,
+  InterpretationFunction->(RowBox[{"Legended", "[", 
+     RowBox[{#, ",", 
+       RowBox[{"Placed", "[", 
+         RowBox[{#2, ",", "After"}], "]"}]}], "]"}]& )]], "Output",
+ CellChangeTimes->{
+  3.7699414924280024`*^9, 3.769945755987132*^9, 3.7699458099789467`*^9, 
+   3.76998613720751*^9, {3.773371454101612*^9, 3.773371471823909*^9}, 
+   3.773451005479007*^9, {3.773451503197824*^9, 3.773451514246876*^9}, {
+   3.77345156245901*^9, 3.773451591582336*^9}, 3.773451647071858*^9, 
+   3.7734517717872458`*^9, 3.7788652148168163`*^9, 3.778868281771043*^9, 
+   3.77886856533605*^9, 3.778868754836858*^9},
+ CellLabel->
+  "Out[391]=",ExpressionUUID->"eefe2e0c-6ee4-4d61-9479-cc194a00c71d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{
+    SubscriptBox["P", "refl"], "/.", 
+    RowBox[{"\[Delta]l", " ", "\[Rule]", " ", "0"}]}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"l", ",", " ", "0", ",", " ", "1"}], "}"}], ",", " ", 
+   RowBox[{"PlotRange", " ", "\[Rule]", " ", "Full"}], " ", ",", " ", 
+   RowBox[{"Frame", " ", "\[Rule]", " ", "True"}], ",", " ", 
+   RowBox[{"GridLines", "\[Rule]", "Automatic"}], ",", " ", 
+   RowBox[{"FrameStyle", "\[Rule]", " ", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"16", ",", "Bold"}], "]"}]}], ",", 
+   RowBox[{"FrameLabel", " ", "\[Rule]", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Crystal", " ", "Loss"}], "  ", ",", "mW"}], "}"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"Arg", "[", 
+    SubscriptBox["Erefl", "cr"], "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"\[Delta]l", ",", " ", 
+     RowBox[{
+      RowBox[{"-", "3"}], " ", 
+      SuperscriptBox["10", 
+       RowBox[{"-", "8"}]]}], ",", " ", 
+     RowBox[{"3", " ", 
+      SuperscriptBox["10", 
+       RowBox[{"-", "8"}]]}]}], "}"}], " ", ",", " ", 
+   RowBox[{"PlotRange", " ", "\[Rule]", " ", "Full"}], ",", " ", 
+   RowBox[{"Frame", " ", "\[Rule]", " ", "True"}], ",", " ", 
+   RowBox[{"GridLines", "\[Rule]", "Automatic"}], ",", " ", 
+   RowBox[{"FrameStyle", "\[Rule]", " ", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"16", ",", "Bold"}], "]"}]}], ",", 
+   RowBox[{"FrameLabel", " ", "\[Rule]", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Cavity", " ", 
+       RowBox[{"Detuning", " ", "[", "m", "]"}]}], ",", 
+      RowBox[{"Phase", "[", "rad", "]"}]}], "}"}]}]}], 
+  "]"}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{
+  3.778865292857893*^9, {3.77886534501478*^9, 3.7788653908921223`*^9}, {
+   3.778868474967523*^9, 3.7788684987397327`*^9}, {3.778868608365453*^9, 
+   3.7788687315433807`*^9}, 3.7788687673520107`*^9},
+ CellLabel->
+  "In[396]:=",ExpressionUUID->"9f3fc2eb-4f32-48d9-a09a-b31dfeb38ef0"],
+
+Cell[BoxData[
+ GraphicsBox[{{{}, {}, 
+    TagBox[
+     {RGBColor[0.368417, 0.506779, 0.709798], AbsoluteThickness[1.6], Opacity[
+      1.], LineBox[CompressedData["
+1:eJwV12k0lQsXB/BjqFAR0Y0MGUtJbpMi/U/mkHtFQpGiMqVIIWWoThFF5itJ
+poyRMVMkY5GhAQ2UPGbnOWbCOe95P+y112/9115rr/1tS5+9dOwcJ4VCGWPX
+/7vBuaH26uHjh94f3rrRzpVC5dYSu9wrugcHSKMP48Es7H4aG18gqg1/r+D5
+XGMmDFs685+ImqGy9b66IN8S5EIkUllSloicEnd3oyxiycAu5oyCDYY+5LuN
+rPiDE/ZzleGi9shcOmcYoDaPWi2xkrfx5+Hb3X155sIcVGQ18qalHOEUz2uo
+9GwWPH23kswVXGGhntG9Zc8Myn52tLw1uwzxtObq7JBpXP7X3uBUtBt0Tkcy
+3OlT+LHzntYDUQ/UVt7+/vL9JCKfbqyWP3kVZV3Ch1R1J2EgkHnwdfw18P03
+RIo0TqCY3ryXlPLGJoHT+4/8ZMDFxib/3pnraPvi7t13lQGZD6Ty5mQf8HR6
++1gLMvAwR2iriYIv9g6davJ5SYeORErK8AU/GKkZy8vy0OFbH7fujZk/fDu2
+d+o4jGPPPqUHltEB0HRplF6nNQYBusd7edVbkM7Z8KOjYhQjqZW8k523kFyX
+oaN7aBSJIv/cvS96BylS7WGl5iPwaYmpNS+7gw6emB3c48Mwp/3klD1Jw+pa
+Do3IoGH8raF4mFykQZvLXXKT0jDWzLj5lcffRYpj/DXjT0MYzC6rvKdxD/xH
+VowNBgyhxp5rybTnHhhWu4ZS9gzB61Ok15hUELRldoeGpQ/CNORH8avqIHyY
+zfpl4DgIZW2FmTtn7sOURyIdyoPgXXLdbcIZDCu97gX1uQH0F5S4SSQHY4ze
+FChQO4AqZ0resFYIxKqI6yGRA4iTPUIv6g/B/fXbde85DMAk4quTscJDzJL/
+8JiKDUDJUDZDrOEhnApKzDvnCPBwuQwOXAiF8cqt0+gi4G79NdySOww6Xv9u
+cC4ncLqU+bLKLAyzGurR+58RMBKRbZdPDYND2/XuoCACam56jOCZMJTyVVYc
+9iCwtcVZYFLnEXJtsvy0zxAQUQxTtoh+BOUIjnzPfwlw0gqPvh54BMsd9dI1
+hwkwfna5yKmGw2P3o3er9xLoObgcfP9eON7ZtdZpbCPwPlY6i9EZDhv9CXVN
+aQKvpnXemW+NwNe6a+bcYgTS/nUarvCKwNWexl2XhQlEZj/kkW2KwF8XPn12
+X0cggKdgS5BoJNxtLDf/WUtgm96jwPzLkRBtm1Qm1xDooF0a/tYQicUJ7pzb
+7Nyn9qjBCqkoJEZlxCQLEJDjUspSvhaFG6Ihv9TXE2g+zLfGoiUK2Tzj59Q2
+ErjqP+QSIBeNHorT9weSBCSr6lsyfaJhsHyjRV6BQP1yivKnjmjwCz+/N6lM
+4NLB26HLijGQC1UXIfYT2OhzhqEQEIMU4Te7SC0C1aUw+bcrBl8Me3W42Pdy
+nJfI994ZiyixNjNhawJCqktCyXdjIbzbiCniTKDs6tcrzT9icQCjbkveBNZM
+Re+VCvkPPqI3pQzjCBT9fTVa//d/uCgpY5yQRcDmsumcm1ocXHibZbMrCeSO
+C5TWDsWhItkrp+M3gWNDgQeddOJhEZM/Za06gEWFC08i4uOx3kqYiDo6gJRz
+OsyKqXj8EjaU07cfwEwfR7VA0hNYFVblcUQMIPbHda0iZgIKKIqqsjMDOCxu
+mdJz/CnijB+m0PgHMWKluoIn5ylcxuWs924dhOSYt13OjkTUyv192+nUIC45
+7pOnfE+EeIfVWHHDIITsc9NT9ydBv2/hTnnaECwsn+UyJlJwf9FxRtFjBOQ3
+M74ksVScejevejB0BHdteM6ZaqXCga9yo2HmCArsLokVR6ZiXccAy+rnCPhd
+NWg+qmloPPDIb7vRKOpudVutvPkcaQvF3qPSY9iVLbhSnCcTDLvnjVtqxtGk
+XGfbopKJQwf5U8O+jcP2pVe5r2Um3OkbnhLT43hQ3Hv5V2YmKPkJIqZb6Biq
+zvmWdjQLf16caNsXTEfC5yMv/47IRv+EKiflHxKrWQGn9CRzod4V0L50loFY
+xxM2Srq5YITc3C3uyoDcJyVbQddc2Kucq1bxZuBQRqfdt8pc+DYZ2R4IZaA0
+I7qoRDkPvmMm041lDIybjlUYfshDypZ1nv0CEzieHvP+ytp85NVxLO7On0C8
+9S2j89L5aFrZaMlRMYE+oYstFnvz4RDx/nFt3QQu3dRs1bDOx4sIyXGl7gkE
+HRvvWJWTD+yMfEtjTaBySfPrY6MCWLjt9LE1mIS8CX3obXAhXLSVWcyuSYj5
+6aldeFaIBP+2huN9k1iXkxjMV1KIJ5wuEkmjk/jDY6ps0leIa+ZLyZuYk2ir
+LrnSs78I1c/3PYiQmcJ1lQDmPFGEtePTakmOU/ggICysTC0B/bLV2ijGFN5q
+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
+GRaLxEjWmvEyWQr1f4ysRSM=
+       "]]},
+     Annotation[#, "Charting`Private`Tag$24907#1"]& ]}, {}, {}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0.6578288952791836},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox["mW", TraditionalForm], None}, {
+     FormBox[
+      RowBox[{"Crystal", " ", "Loss"}], TraditionalForm], None}},
+  FrameStyle->Directive[16, Bold],
+  FrameTicks->FrontEndValueCache[{{Automatic, 
+      Charting`ScaledFrameTicks[{Identity, Identity}]}, {Automatic, 
+      Charting`ScaledFrameTicks[{Identity, Identity}]}}, {{
+     Automatic, {{0.75, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.25, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.75, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {2., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.55, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.6, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.65, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.7, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.85, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.95, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.05, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.15, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.35, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.45, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.55, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.6, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.65, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.7, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.85, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.95, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.05, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.15, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.25, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}, {Automatic, {{0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.6, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.15, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.05, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.05, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.15, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.25, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.35, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.45, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.55, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.65, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.7, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.75, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.85, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.95, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.05, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.15, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}}],
+  GridLines->{Automatic, Automatic},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImagePadding->All,
+  Method->{
+   "DefaultBoundaryStyle" -> Automatic, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "ScalingFunctions" -> None, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotRange->{{0, 1}, {0.6578288952791836, 2.0538999450002158`}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.05], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{
+  3.778865261998651*^9, 3.778865295560809*^9, 3.778865345572839*^9, 
+   3.778865391256692*^9, 3.778868282028236*^9, 3.7788685047554007`*^9, {
+   3.778868565818089*^9, 3.778868569950571*^9}, 3.778868624830735*^9, {
+   3.7788686745831013`*^9, 3.778868768037134*^9}},
+ CellLabel->
+  "Out[396]=",ExpressionUUID->"87a477c4-bf4b-43c6-b738-60a8c38a9947"],
+
+Cell[BoxData[
+ GraphicsBox[{{}, {}, {}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{0, 0},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox[
+      RowBox[{"Phase", "(", "rad", ")"}], TraditionalForm], None}, {
+     FormBox[
+      RowBox[{"Cavity", " ", 
+        RowBox[{"Detuning", "(", "m", ")"}]}], TraditionalForm], None}},
+  FrameStyle->Directive[16, Bold],
+  FrameTicks->FrontEndValueCache[{{Automatic, 
+      Charting`ScaledFrameTicks[{Identity, Identity}]}, {Automatic, 
+      Charting`ScaledFrameTicks[{Identity, Identity}]}}, {{Automatic, {{-1., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.7, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.6, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-0.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.6, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.7, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {0.9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.1, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.2, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.3, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.4, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.5, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}, {Automatic, {{-3.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {0., 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.01, 0.}, {
+         AbsoluteThickness[0.1]}}, {-4.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-3.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-1.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-8.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-6.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-4.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {-2.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {4.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {6.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {8.*^-9, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {1.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {2.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.2*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.4*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.6*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {3.8*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}, {4.*^-8, 
+        FormBox[
+         TemplateBox[{0., 0.}, "Spacer2"], TraditionalForm], {0.005, 0.}, {
+         AbsoluteThickness[0.1]}}}}}],
+  GridLines->{Automatic, Automatic},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImagePadding->All,
+  Method->{
+   "DefaultBoundaryStyle" -> Automatic, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "ScalingFunctions" -> None, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotRange->NCache[{{
+      Rational[-3, 100000000], 
+      Rational[3, 100000000]}, {0., 0.}}, {{-3.*^-8, 3.*^-8}, {0., 0.}}],
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.05], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{
+  3.778865261998651*^9, 3.778865295560809*^9, 3.778865345572839*^9, 
+   3.778865391256692*^9, 3.778868282028236*^9, 3.7788685047554007`*^9, {
+   3.778868565818089*^9, 3.778868569950571*^9}, 3.778868624830735*^9, {
+   3.7788686745831013`*^9, 3.778868768132394*^9}},
+ CellLabel->
+  "Out[397]=",ExpressionUUID->"6548c6c1-50dc-4f66-8fef-ab37979dbe12"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  SqrtBox["2"], "*", "151."}]], "Input",
+ CellChangeTimes->{{3.778953881880254*^9, 3.7789538878710823`*^9}},
+ CellLabel->
+  "In[399]:=",ExpressionUUID->"9d39efd8-2240-4d38-b6e9-ea56aae32aa7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{"213.54624791833737`", "\[IndentingNewLine]", 
+ RowBox[{"213.5", "*", "2"}]}], "Input",
+ CellChangeTimes->{{3.778953966148809*^9, 3.77895397333258*^9}},
+ CellLabel->
+  "In[400]:=",ExpressionUUID->"7444e885-743f-4eb4-b92f-1c71a34200fc"],
+
+Cell[BoxData["213.54624791833737`"], "Output",
+ CellChangeTimes->{3.778953973662787*^9},
+ CellLabel->
+  "Out[400]=",ExpressionUUID->"ac189a0a-81e6-4951-8257-a2685cc56eb0"],
+
+Cell[BoxData["427.`"], "Output",
+ CellChangeTimes->{3.778953973670638*^9},
+ CellLabel->
+  "Out[401]=",ExpressionUUID->"74ae74ad-94da-4d22-a7a0-c1dd96ab40fe"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"427", "/", "1.8"}]], "Input",
+ CellChangeTimes->{{3.778954157507955*^9, 3.778954181043228*^9}},
+ CellLabel->
+  "In[402]:=",ExpressionUUID->"adade65e-c4c0-48fc-892b-20f0825c0a64"],
+
+Cell[BoxData["237.22222222222223`"], "Output",
+ CellChangeTimes->{3.778954181397003*^9},
+ CellLabel->
+  "Out[402]=",ExpressionUUID->"6cf9e3a0-2100-48d1-bd27-f41219139d67"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"1.8", "*", "2"}]], "Input",
+ CellChangeTimes->{{3.778954345281028*^9, 3.778954345947887*^9}},
+ CellLabel->
+  "In[403]:=",ExpressionUUID->"5f6c9025-8539-4482-9801-88d30c9c1e06"],
+
+Cell[BoxData["3.6`"], "Output",
+ CellChangeTimes->{3.778954346407793*^9},
+ CellLabel->
+  "Out[403]=",ExpressionUUID->"f0f09ba8-f84a-4a11-b3cb-49929b7a4a85"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{814, 680},
+WindowMargins->{{Automatic, 65}, {Automatic, 13}},
+FrontEndVersion->"11.3 for Mac OS X x86 (32-bit, 64-bit Kernel) (March 5, \
+2018)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 1057, 15, 83, "Chapter",ExpressionUUID->"4093c439-fab5-4fb1-b438-9a5f1bfce866"],
+Cell[1640, 39, 793, 12, 30, "Input",ExpressionUUID->"fe8b8c0a-6089-47c5-a8d6-84de014c674f"],
+Cell[2436, 53, 279, 5, 30, "Input",ExpressionUUID->"45476107-77ea-46b0-85ce-b4794982f97a"],
+Cell[2718, 60, 4902, 135, 700, "Input",ExpressionUUID->"927c012d-42d9-4e2a-babe-19e1be8bfdfa"],
+Cell[7623, 197, 181, 3, 51, "Text",ExpressionUUID->"ac3efd97-c77d-4ac1-bc58-8e92304cee64"],
+Cell[7807, 202, 2959, 75, 196, "Input",ExpressionUUID->"84afa6ca-c530-4309-8a99-e93e030e1f5d"],
+Cell[10769, 279, 4222, 110, 249, "Input",ExpressionUUID->"60d6c7aa-69b5-4f24-82e4-90d4d98e64f2"],
+Cell[14994, 391, 3171, 79, 161, "Input",ExpressionUUID->"7efafbe1-b7ce-46ef-b9d2-b73342208572"],
+Cell[18168, 472, 3247, 80, 163, "Input",ExpressionUUID->"7c3fee0b-fb21-4fc6-9649-a2afb79b4335"],
+Cell[CellGroupData[{
+Cell[21440, 556, 2680, 60, 177, "Input",ExpressionUUID->"d9674e63-c24d-4a3a-a9f1-80440e4a45f3",
+ InitializationCell->True],
+Cell[24123, 618, 17249, 352, 254, "Output",ExpressionUUID->"3e473036-0d12-448d-819b-5da20b287a22"],
+Cell[41375, 972, 11832, 266, 243, "Output",ExpressionUUID->"0b225371-5c4f-4d6c-8cad-11184312b454"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[53244, 1243, 1979, 52, 144, "Input",ExpressionUUID->"a2a83f9a-1aef-4081-92ad-106527233c09"],
+Cell[55226, 1297, 11647, 263, 243, "Output",ExpressionUUID->"7a30a50d-0570-4d89-a8c3-99e2a1f7bd2d"],
+Cell[66876, 1562, 11687, 264, 243, "Output",ExpressionUUID->"f7aec5d6-f4b2-478c-a913-8609a876e185"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[78600, 1831, 1462, 36, 98, "Input",ExpressionUUID->"fdd67361-7747-4fd1-b244-4bd1fc80bf8b"],
+Cell[80065, 1869, 3265, 70, 245, "Output",ExpressionUUID->"eefe2e0c-6ee4-4d61-9479-cc194a00c71d"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[83367, 1944, 2010, 50, 140, "Input",ExpressionUUID->"9f3fc2eb-4f32-48d9-a09a-b31dfeb38ef0"],
+Cell[85380, 1996, 15691, 328, 258, "Output",ExpressionUUID->"87a477c4-bf4b-43c6-b738-60a8c38a9947"],
+Cell[101074, 2326, 11784, 266, 243, "Output",ExpressionUUID->"6548c6c1-50dc-4f66-8fef-ab37979dbe12"]
+}, Open  ]],
+Cell[112873, 2595, 215, 5, 33, "Input",ExpressionUUID->"9d39efd8-2240-4d38-b6e9-ea56aae32aa7"],
+Cell[CellGroupData[{
+Cell[113113, 2604, 249, 4, 52, InheritFromParent,ExpressionUUID->"7444e885-743f-4eb4-b92f-1c71a34200fc"],
+Cell[113365, 2610, 171, 3, 34, "Output",ExpressionUUID->"ac189a0a-81e6-4951-8257-a2685cc56eb0"],
+Cell[113539, 2615, 157, 3, 34, "Output",ExpressionUUID->"74ae74ad-94da-4d22-a7a0-c1dd96ab40fe"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[113733, 2623, 202, 4, 30, "Input",ExpressionUUID->"adade65e-c4c0-48fc-892b-20f0825c0a64"],
+Cell[113938, 2629, 171, 3, 34, "Output",ExpressionUUID->"6cf9e3a0-2100-48d1-bd27-f41219139d67"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[114146, 2637, 200, 4, 30, "Input",ExpressionUUID->"5f6c9025-8539-4482-9801-88d30c9c1e06"],
+Cell[114349, 2643, 156, 3, 68, "Output",ExpressionUUID->"f0f09ba8-f84a-4a11-b3cb-49929b7a4a85"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

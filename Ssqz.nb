@@ -1,0 +1,2094 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 11.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     78069,       2086]
+NotebookOptionsPosition[     75992,       2049]
+NotebookOutlinePosition[     76345,       2065]
+CellTagsIndexPosition[     76302,       2062]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Try", " ", "to", " ", "solve", " ", "squeez", " ", "angle", " ", "phase", 
+    " ", "noise"}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"S", " ", "=", " ", 
+      RowBox[{
+       RowBox[{"state", "/", "in"}], "-", 
+       RowBox[{"loop", " ", "error", " ", "signal"}]}]}], ",", " ", 
+     RowBox[{"A", " ", "=", " ", "actuator"}], ",", " ", 
+     RowBox[{"N", " ", "=", " ", "Noise"}], ",", " ", 
+     RowBox[{"G", " ", "=", " ", 
+      RowBox[{"open", " ", "loop", " ", "gain"}]}]}], "*)"}]}]}]], "Input",
+ CellChangeTimes->{{3.769208369051825*^9, 3.769208406158828*^9}, {
+   3.769208487320264*^9, 3.769208490192383*^9}, 3.769208807723822*^9, 
+   3.7692088735055103`*^9, {3.76921812395004*^9, 3.769218157539694*^9}, {
+   3.76921820257458*^9, 3.769218252803134*^9}, {3.769219227151784*^9, 
+   3.769219229419546*^9}, {3.7692192773214483`*^9, 3.76921928993827*^9}},
+ CellLabel->
+  "In[305]:=",ExpressionUUID->"83c8fd8b-3ac1-4e8c-abb7-3f351e61e043"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"system", " ", "=", " ", 
+  RowBox[{"{", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"S\[Delta]laser", " ", "==", " ", 
+     RowBox[{"N\[Delta]laser", " ", "+", "Slaser", "-", "Npsl"}]}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{"Sclf2f", " ", "==", " ", 
+     RowBox[{"Nclf2f", " ", "+", " ", "Sclf", " ", "-", " ", "Nifo"}]}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{"Aclf", " ", "==", " ", 
+     RowBox[{"Sclf2f", "*", "Gclf2f"}]}], ",", "\[IndentingNewLine]", 
+    RowBox[{"Sclf", " ", "==", " ", 
+     RowBox[{"Nclf", "+", "Aclf"}]}], ",", "\[IndentingNewLine]", 
+    RowBox[{"Sclf1f", " ", "==", " ", 
+     RowBox[{"Nclf1f", " ", "+", " ", "Sclf", " ", "-", " ", "Nifo"}]}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{"Alaser", " ", "==", " ", 
+     RowBox[{
+      RowBox[{"Sclf1f", "*", "Gclf1f"}], " ", "+", " ", 
+      RowBox[{"S\[Delta]laser", "*", "G\[Delta]laser"}]}]}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{"Slaser", " ", "==", " ", 
+     RowBox[{"Nlaser", " ", "+", " ", "Alaser"}]}], ",", 
+    "\[IndentingNewLine]", 
+    RowBox[{"Ssqz", " ", "==", " ", 
+     RowBox[{"Slaser", "+", "Npump", "-", "Nifo"}]}]}], 
+   "}"}]}], "\[IndentingNewLine]", 
+ RowBox[{"sols", " ", "=", " ", 
+  RowBox[{"Solve", "[", 
+   RowBox[{"system", ",", " ", 
+    RowBox[{"{", "Ssqz", "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+     "Slaser", ",", "  ", "Sclf1f", ",", " ", "S\[Delta]laser", ",", " ", 
+      "Sclf", ",", " ", "Sclf2f", ",", " ", "Aclf", ",", " ", "Alaser"}], 
+     "}"}]}], "]"}]}]}], "Input",
+ CellChangeTimes->{{3.769208493076576*^9, 3.769208493540769*^9}, {
+   3.769208564771769*^9, 3.769208666048539*^9}, {3.7692087790295143`*^9, 
+   3.7692088013141747`*^9}, {3.769209304301097*^9, 3.7692093057102118`*^9}, {
+   3.769209355576964*^9, 3.769209356290477*^9}, {3.7692094982761393`*^9, 
+   3.769209499621065*^9}, {3.7692095472482977`*^9, 3.7692096202724247`*^9}, {
+   3.769209909437098*^9, 3.769209968650066*^9}, {3.76921000088734*^9, 
+   3.7692100407864313`*^9}, 3.7692102329315767`*^9, 3.7692102923509207`*^9, {
+   3.7692123667877903`*^9, 3.769212374557254*^9}, 3.769212425476573*^9, {
+   3.769213968445883*^9, 3.769214014986462*^9}, {3.7692140776911182`*^9, 
+   3.769214079538517*^9}},
+ CellLabel->
+  "In[306]:=",ExpressionUUID->"eb7c1666-deb7-4b87-8c47-fc94cc8742a8"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"S\[Delta]laser", "\[Equal]", 
+    RowBox[{
+     RowBox[{"-", "Npsl"}], "+", "N\[Delta]laser", "+", "Slaser"}]}], ",", 
+   RowBox[{"Sclf2f", "\[Equal]", 
+    RowBox[{"Nclf2f", "-", "Nifo", "+", "Sclf"}]}], ",", 
+   RowBox[{"Aclf", "\[Equal]", 
+    RowBox[{"Gclf2f", " ", "Sclf2f"}]}], ",", 
+   RowBox[{"Sclf", "\[Equal]", 
+    RowBox[{"Aclf", "+", "Nclf"}]}], ",", 
+   RowBox[{"Sclf1f", "\[Equal]", 
+    RowBox[{"Nclf1f", "-", "Nifo", "+", "Sclf"}]}], ",", 
+   RowBox[{"Alaser", "\[Equal]", 
+    RowBox[{
+     RowBox[{"Gclf1f", " ", "Sclf1f"}], "+", 
+     RowBox[{"G\[Delta]laser", " ", "S\[Delta]laser"}]}]}], ",", 
+   RowBox[{"Slaser", "\[Equal]", 
+    RowBox[{"Alaser", "+", "Nlaser"}]}], ",", 
+   RowBox[{"Ssqz", "\[Equal]", 
+    RowBox[{
+     RowBox[{"-", "Nifo"}], "+", "Npump", "+", "Slaser"}]}]}], 
+  "}"}]], "Output",
+ CellChangeTimes->{
+  3.769210054503755*^9, 3.769210237242898*^9, 3.76921036920571*^9, 
+   3.769212426419673*^9, {3.769213979583508*^9, 3.7692140155357656`*^9}, 
+   3.769214079850642*^9, 3.7696857107066107`*^9},
+ CellLabel->
+  "Out[306]=",ExpressionUUID->"36fb5153-1362-4273-934a-c4b4c4381a0c"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"Ssqz", "\[Rule]", 
+    RowBox[{"-", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Gclf1f", " ", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"-", "Nclf"}], "+", 
+            RowBox[{"Gclf2f", " ", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"-", "Nclf2f"}], "+", "Nifo"}], ")"}]}]}], ")"}]}], 
+         "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+          RowBox[{"(", 
+           RowBox[{"1", "-", "G\[Delta]laser"}], ")"}], " ", 
+          RowBox[{"(", 
+           RowBox[{"Nifo", "-", "Npump"}], ")"}]}], "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"Gclf1f", " ", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"-", "Nclf1f"}], "+", "Nifo"}], ")"}]}], "-", "Nlaser",
+             "+", 
+            RowBox[{"G\[Delta]laser", " ", 
+             RowBox[{"(", 
+              RowBox[{"Npsl", "-", "N\[Delta]laser"}], ")"}]}]}], ")"}]}]}], 
+        ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+         RowBox[{"(", 
+          RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}], ")"}]}], ")"}]}]}], 
+   "}"}], "}"}]], "Output",
+ CellChangeTimes->{
+  3.769210054503755*^9, 3.769210237242898*^9, 3.76921036920571*^9, 
+   3.769212426419673*^9, {3.769213979583508*^9, 3.7692140155357656`*^9}, 
+   3.769214079850642*^9, 3.7696857107222357`*^9},
+ CellLabel->
+  "Out[307]=",ExpressionUUID->"b25dfb2c-37ce-4a90-b5be-ae47f1604b9a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["sols"], "Input",
+ CellChangeTimes->{{3.769210250090003*^9, 3.7692102504005203`*^9}},
+ CellLabel->
+  "In[308]:=",ExpressionUUID->"4d51ca00-0757-4fcc-b2f3-bb3b55685c39"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"Ssqz", "\[Rule]", 
+    RowBox[{"-", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Gclf1f", " ", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"-", "Nclf"}], "+", 
+            RowBox[{"Gclf2f", " ", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"-", "Nclf2f"}], "+", "Nifo"}], ")"}]}]}], ")"}]}], 
+         "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+          RowBox[{"(", 
+           RowBox[{"1", "-", "G\[Delta]laser"}], ")"}], " ", 
+          RowBox[{"(", 
+           RowBox[{"Nifo", "-", "Npump"}], ")"}]}], "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"Gclf1f", " ", 
+             RowBox[{"(", 
+              RowBox[{
+               RowBox[{"-", "Nclf1f"}], "+", "Nifo"}], ")"}]}], "-", "Nlaser",
+             "+", 
+            RowBox[{"G\[Delta]laser", " ", 
+             RowBox[{"(", 
+              RowBox[{"Npsl", "-", "N\[Delta]laser"}], ")"}]}]}], ")"}]}]}], 
+        ")"}], "/", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+         RowBox[{"(", 
+          RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}], ")"}]}], ")"}]}]}], 
+   "}"}], "}"}]], "Output",
+ CellChangeTimes->{3.769210250857545*^9, 3.769212431945485*^9, 
+  3.7692140179506273`*^9, 3.769214081752057*^9, 3.769685716111101*^9},
+ CellLabel->
+  "Out[308]=",ExpressionUUID->"3386a152-7c86-4e52-a965-b4df51d2e10c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", "sols", "]"}]], "Input",
+ CellChangeTimes->{{3.769214083741786*^9, 3.769214087048292*^9}},
+ CellLabel->
+  "In[309]:=",ExpressionUUID->"fed32cbe-1199-4848-9eb8-392806a3aea5"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"Ssqz", "\[Rule]", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"Gclf1f", " ", 
+        RowBox[{"(", 
+         RowBox[{"Nclf", "+", "Nclf1f", "-", 
+          RowBox[{"Gclf2f", " ", "Nclf1f"}], "+", 
+          RowBox[{"Gclf2f", " ", "Nclf2f"}], "-", "Nifo"}], ")"}]}], "-", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"-", "1"}], "+", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}], " ", 
+           "Nifo"}], "+", "Nlaser", "+", "Npump", "-", 
+          RowBox[{"G\[Delta]laser", " ", 
+           RowBox[{"(", 
+            RowBox[{"Npsl", "+", "Npump", "-", "N\[Delta]laser"}], ")"}]}]}], 
+         ")"}]}]}], ")"}], "/", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "1"}], "+", "Gclf2f"}], ")"}], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}]}], ")"}]}]}], 
+   "}"}], "}"}]], "Output",
+ CellChangeTimes->{3.769214087419176*^9, 3.769685719595199*^9},
+ CellLabel->
+  "Out[309]=",ExpressionUUID->"a317364f-4f1b-4b13-86b3-677efdcdd3fc"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.7692521475854597`*^9, 
+  3.7692521499296417`*^9}},ExpressionUUID->"2f779cae-d0a1-4269-8d20-\
+f2417eabdd0f"],
+
+Cell[BoxData[
+ RowBox[{"Expand", "[", "sols", "]"}]], "Input",
+ CellChangeTimes->{{3.769252153553063*^9, 3.769252157108541*^9}, {
+  3.769685696617653*^9, 3.769685752288039*^9}, {3.7696858256406183`*^9, 
+  3.769685825988755*^9}},
+ CellLabel->
+  "In[319]:=",ExpressionUUID->"083d42d1-756b-4acc-b2d9-667e6f4bd907"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{"{", 
+    RowBox[{"Ssqz", "\[Rule]", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"Gclf1f", " ", "Nclf"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"Gclf1f", " ", "Nclf1f"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"Gclf1f", " ", "Gclf2f", " ", "Nclf1f"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"Gclf1f", " ", "Gclf2f", " ", "Nclf2f"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox["Nifo", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"Gclf1f", " ", "Nifo"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "Nifo"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"G\[Delta]laser", " ", "Nifo"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "G\[Delta]laser", " ", "Nifo"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox["Nlaser", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "Nlaser"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"G\[Delta]laser", " ", "Npsl"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "G\[Delta]laser", " ", "Npsl"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox["Npump", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "Npump"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"G\[Delta]laser", " ", "Npump"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "G\[Delta]laser", " ", "Npump"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"G\[Delta]laser", " ", "N\[Delta]laser"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "G\[Delta]laser", " ", "N\[Delta]laser"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]]}]}], "}"}], "}"}], 
+  " "}]], "Input",
+ CellChangeTimes->{{3.7698058352914*^9, 3.769805865861058*^9}},
+ CellLabel->
+  "In[325]:=",ExpressionUUID->"8bfa26de-d306-4109-b568-7e33ca9d7e74"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{"{", 
+    RowBox[{"Ssqz", "\[Rule]", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"Gclf1f", " ", "Nclf"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"Gclf1f", " ", "Nclf1f"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"Gclf1f", " ", "Gclf2f", " ", "Nclf1f"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"Gclf1f", " ", "Gclf2f", " ", "Nclf2f"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox["Nifo", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"Gclf1f", " ", "Nifo"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "Nifo"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"G\[Delta]laser", " ", "Nifo"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "G\[Delta]laser", " ", "Nifo"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox["Nlaser", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "Nlaser"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"G\[Delta]laser", " ", "Npsl"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "G\[Delta]laser", " ", "Npsl"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox["Npump", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "Npump"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"G\[Delta]laser", " ", "Npump"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "G\[Delta]laser", " ", "Npump"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "+", 
+      FractionBox[
+       RowBox[{"G\[Delta]laser", " ", "N\[Delta]laser"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]], "-", 
+      FractionBox[
+       RowBox[{"Gclf2f", " ", "G\[Delta]laser", " ", "N\[Delta]laser"}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "-", "Gclf2f"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", "G\[Delta]laser"}], ")"}]}]]}]}], "}"}], "}"}], 
+  " "}]], "Input",
+ CellChangeTimes->{{3.769805889563682*^9, 3.769805891955014*^9}, {
+  3.769805934345334*^9, 
+  3.769805934877967*^9}},ExpressionUUID->"95b5a2cd-e4ed-45e7-b12b-\
+2f2211faa63d"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.769805932020253*^9, 
+  3.769805932161175*^9}},ExpressionUUID->"0083a0de-8232-4e31-b433-\
+8389b2c3cec3"],
+
+Cell[BoxData[
+ RowBox[{"(*", 
+  RowBox[{
+   RowBox[{
+   "command", " ", "shift", " ", "T", " ", "to", " ", "convert", " ", 
+    "between", " ", "tranditional", " ", "form", " ", "and", " ", "the"}], 
+   "-", "harder", "-", "to", "-", 
+   RowBox[{"read", " ", "form"}]}], "*)"}]], "Input",
+ CellChangeTimes->{{3.769811891150353*^9, 
+  3.7698119068001966`*^9}},ExpressionUUID->"7d644f45-3eab-4224-8e86-\
+e572051043bc"],
+
+Cell[BoxData[
+ RowBox[{"Simplify", "[", "sols", "]"}]], "Input",
+ CellChangeTimes->{{3.769685758959004*^9, 3.769685787646871*^9}, {
+  3.769685830026235*^9, 3.7696858331509666`*^9}},
+ CellLabel->
+  "In[321]:=",ExpressionUUID->"520e9ed5-862d-4810-9562-ff7d6c3c92a3"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{"TreeForm", "[", 
+   RowBox[{"{", 
+    RowBox[{"{", 
+     RowBox[{"Ssqz", "\[Rule]", 
+      FractionBox[
+       RowBox[{
+        RowBox[{"Gclf1f", " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"-", 
+            RowBox[{"Gclf2f", " ", "Nclf1f"}]}], "+", 
+           RowBox[{"Gclf2f", " ", "Nclf2f"}], "+", "Nclf", "+", "Nclf1f", "-",
+            "Nifo"}], ")"}]}], "-", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"Gclf2f", "-", "1"}], ")"}], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"G\[Delta]laser", " ", "N\[Delta]laser"}], "+", 
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"G\[Delta]laser", "-", "1"}], ")"}], " ", "Nifo"}], "-", 
+           
+           RowBox[{"G\[Delta]laser", " ", "Npsl"}], "-", 
+           RowBox[{"G\[Delta]laser", " ", "Npump"}], "+", "Nlaser", "+", 
+           "Npump"}], ")"}]}]}], 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"Gclf2f", "-", "1"}], ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{"G\[Delta]laser", "-", "1"}], ")"}]}]]}], "}"}], "}"}], 
+   "]"}], TraditionalForm]], "Input",
+ CellChangeTimes->{{3.769805927126933*^9, 3.769805929257455*^9}, 
+   3.769811817937537*^9},
+ CellLabel->
+  "In[327]:=",ExpressionUUID->"df802bf1-9931-4dcf-be3b-57167b56b522"],
+
+Cell[BoxData[
+ RowBox[{
+  GraphicsBox[
+   TagBox[GraphicsComplexBox[CompressedData["
+1:eJxTTMoPSmViYGAwB2IQfVZ+4hFlQwaHk/URlT9WCjrA+F9C5grwp/PD+aGr
+OvV0q7gd/kzhW55a+sd++/9SH+9edgeZr7O2TlFncoDxIfru20uEJmVlLmB2
++ADmn7eHiP+3Z4CCHWD13+1h6mH8bWD6OVz9Nqg4zDwI/Rku/xlMv0fT/x3O
+DwG7+zdcPcQ/Ag4w806A/c3ogGref7h+mDpU817b/4Dam66VE31r2lc4f0n9
+ZPl5BX9xyN9Hk79vX5B196PBUiYHGD/u1a8jzR0cDjD9fKIfLwtNYoPLr93P
+su1LHRecD/MPTL13lsSMa9l8cPlSLjHbGB1BOB8SPuJw/8LkYf47cl9e76yS
+MJwPiV8huPk5p5YsY5UTgfO/f7kabfVOFq5+1/x108tExODywls15e0kReH2
+w/TD0gFMPYyf1GUssJ5fHK6eq3RHx3MuCbh5jKbunyb8kYLzN8bbMiqwScLV
+o8rftw/gCnzM+FkGB/+9fXnUpkcf8xXg/Pn3o64UvZSDq0eVv28v52oerZWt
+COdLLf3H//+xElz/Mf09l5PSlODyeVKOPrMTleF8AKZYeZA=
+     "], {
+      {RGBColor[0.55, 0.45, 0.45], 
+       LineBox[{{1, 2}, {2, 3}, {3, 4}, {3, 5}, {5, 6}, {5, 11}, {5, 16}, {6, 
+        7}, {6, 10}, {7, 8}, {7, 9}, {11, 12}, {11, 15}, {12, 13}, {12, 14}, {
+        16, 17}, {16, 32}, {17, 18}, {17, 19}, {19, 20}, {19, 21}, {19, 22}, {
+        19, 26}, {19, 29}, {22, 23}, {22, 24}, {22, 25}, {26, 27}, {26, 28}, {
+        29, 30}, {29, 31}, {32, 33}, {32, 34}, {32, 37}, {34, 35}, {34, 36}, {
+        37, 38}, {37, 43}, {37, 44}, {37, 48}, {37, 49}, {37, 53}, {38, 39}, {
+        38, 42}, {39, 40}, {39, 41}, {44, 45}, {44, 46}, {44, 47}, {49, 50}, {
+        49, 51}, {49, 52}, {53, 54}, {53, 55}}]}, {
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["List", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 1],
+         TagBox[
+          RowBox[{"{", 
+            RowBox[{"{", 
+              RowBox[{"Ssqz", "\[Rule]", 
+                FractionBox[
+                 RowBox[{
+                   RowBox[{"Gclf1f", " ", 
+                    RowBox[{"(", 
+                    RowBox[{"Nclf", "+", "Nclf1f", "-", 
+                    RowBox[{"Gclf2f", " ", "Nclf1f"}], "+", 
+                    RowBox[{"Gclf2f", " ", "Nclf2f"}], "-", "Nifo"}], ")"}]}],
+                    "-", 
+                   RowBox[{
+                    RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"-", "1"}], "+", "Gclf2f"}], ")"}], " ", 
+                    RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}], " ", 
+                    "Nifo"}], "+", "Nlaser", "-", 
+                    RowBox[{"G\[Delta]laser", " ", "Npsl"}], "+", "Npump", 
+                    "-", 
+                    RowBox[{"G\[Delta]laser", " ", "Npump"}], "+", 
+                    RowBox[{"G\[Delta]laser", " ", "N\[Delta]laser"}]}], 
+                    ")"}]}]}], 
+                 RowBox[{
+                   RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"-", "1"}], "+", "Gclf2f"}], ")"}], " ", 
+                   RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}]}]]}], 
+              "}"}], "}"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[{{$CellContext`Ssqz -> (-1 + $CellContext`Gclf2f)^(-1) (-1 + \
+$CellContext`G\[Delta]laser)^(-1) ($CellContext`Gclf1f ($CellContext`Nclf + \
+$CellContext`Nclf1f - $CellContext`Gclf2f $CellContext`Nclf1f + \
+$CellContext`Gclf2f $CellContext`Nclf2f - $CellContext`Nifo) - (-1 + \
+$CellContext`Gclf2f) ((-1 + $CellContext`G\[Delta]laser) $CellContext`Nifo + \
+$CellContext`Nlaser - $CellContext`G\[Delta]laser $CellContext`Npsl + \
+$CellContext`Npump - $CellContext`G\[Delta]laser $CellContext`Npump + \
+$CellContext`G\[Delta]laser $CellContext`N\[Delta]laser))}}], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["List", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 2],
+         TagBox[
+          RowBox[{"{", 
+            RowBox[{"Ssqz", "\[Rule]", 
+              FractionBox[
+               RowBox[{
+                 RowBox[{"Gclf1f", " ", 
+                   RowBox[{"(", 
+                    RowBox[{"Nclf", "+", "Nclf1f", "-", 
+                    RowBox[{"Gclf2f", " ", "Nclf1f"}], "+", 
+                    RowBox[{"Gclf2f", " ", "Nclf2f"}], "-", "Nifo"}], ")"}]}],
+                  "-", 
+                 RowBox[{
+                   RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"-", "1"}], "+", "Gclf2f"}], ")"}], " ", 
+                   RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}], " ", 
+                    "Nifo"}], "+", "Nlaser", "-", 
+                    RowBox[{"G\[Delta]laser", " ", "Npsl"}], "+", "Npump", 
+                    "-", 
+                    RowBox[{"G\[Delta]laser", " ", "Npump"}], "+", 
+                    RowBox[{"G\[Delta]laser", " ", "N\[Delta]laser"}]}], 
+                    ")"}]}]}], 
+               RowBox[{
+                 RowBox[{"(", 
+                   RowBox[{
+                    RowBox[{"-", "1"}], "+", "Gclf2f"}], ")"}], " ", 
+                 RowBox[{"(", 
+                   RowBox[{
+                    RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}]}]]}], 
+            "}"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[{$CellContext`Ssqz -> (-1 + $CellContext`Gclf2f)^(-1) (-1 + \
+$CellContext`G\[Delta]laser)^(-1) ($CellContext`Gclf1f ($CellContext`Nclf + \
+$CellContext`Nclf1f - $CellContext`Gclf2f $CellContext`Nclf1f + \
+$CellContext`Gclf2f $CellContext`Nclf2f - $CellContext`Nifo) - (-1 + \
+$CellContext`Gclf2f) ((-1 + $CellContext`G\[Delta]laser) $CellContext`Nifo + \
+$CellContext`Nlaser - $CellContext`G\[Delta]laser $CellContext`Npsl + \
+$CellContext`Npump - $CellContext`G\[Delta]laser $CellContext`Npump + \
+$CellContext`G\[Delta]laser $CellContext`N\[Delta]laser))}], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Rule", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 3],
+         TagBox[
+          RowBox[{"Ssqz", "\[Rule]", 
+            FractionBox[
+             RowBox[{
+               RowBox[{"Gclf1f", " ", 
+                 RowBox[{"(", 
+                   RowBox[{"Nclf", "+", "Nclf1f", "-", 
+                    RowBox[{"Gclf2f", " ", "Nclf1f"}], "+", 
+                    RowBox[{"Gclf2f", " ", "Nclf2f"}], "-", "Nifo"}], ")"}]}],
+                "-", 
+               RowBox[{
+                 RowBox[{"(", 
+                   RowBox[{
+                    RowBox[{"-", "1"}], "+", "Gclf2f"}], ")"}], " ", 
+                 RowBox[{"(", 
+                   RowBox[{
+                    RowBox[{
+                    RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}], " ", 
+                    "Nifo"}], "+", "Nlaser", "-", 
+                    RowBox[{"G\[Delta]laser", " ", "Npsl"}], "+", "Npump", 
+                    "-", 
+                    RowBox[{"G\[Delta]laser", " ", "Npump"}], "+", 
+                    RowBox[{"G\[Delta]laser", " ", "N\[Delta]laser"}]}], 
+                   ")"}]}]}], 
+             RowBox[{
+               RowBox[{"(", 
+                 RowBox[{
+                   RowBox[{"-", "1"}], "+", "Gclf2f"}], ")"}], " ", 
+               RowBox[{"(", 
+                 RowBox[{
+                   RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}]}]]}], 
+          HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Ssqz -> (-1 + $CellContext`Gclf2f)^(-1) (-1 + \
+$CellContext`G\[Delta]laser)^(-1) ($CellContext`Gclf1f ($CellContext`Nclf + \
+$CellContext`Nclf1f - $CellContext`Gclf2f $CellContext`Nclf1f + \
+$CellContext`Gclf2f $CellContext`Nclf2f - $CellContext`Nifo) - (-1 + \
+$CellContext`Gclf2f) ((-1 + $CellContext`G\[Delta]laser) $CellContext`Nifo + \
+$CellContext`Nlaser - $CellContext`G\[Delta]laser $CellContext`Npsl + \
+$CellContext`Npump - $CellContext`G\[Delta]laser $CellContext`Npump + \
+$CellContext`G\[Delta]laser $CellContext`N\[Delta]laser))], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Ssqz",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 4],
+         TagBox["Ssqz", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Ssqz], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Times", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 5],
+         TagBox[
+          FractionBox[
+           RowBox[{
+             RowBox[{"Gclf1f", " ", 
+               RowBox[{"(", 
+                 RowBox[{"Nclf", "+", "Nclf1f", "-", 
+                   RowBox[{"Gclf2f", " ", "Nclf1f"}], "+", 
+                   RowBox[{"Gclf2f", " ", "Nclf2f"}], "-", "Nifo"}], ")"}]}], 
+             "-", 
+             RowBox[{
+               RowBox[{"(", 
+                 RowBox[{
+                   RowBox[{"-", "1"}], "+", "Gclf2f"}], ")"}], " ", 
+               RowBox[{"(", 
+                 RowBox[{
+                   RowBox[{
+                    RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}], " ", 
+                    "Nifo"}], "+", "Nlaser", "-", 
+                   RowBox[{"G\[Delta]laser", " ", "Npsl"}], "+", "Npump", "-", 
+                   RowBox[{"G\[Delta]laser", " ", "Npump"}], "+", 
+                   RowBox[{"G\[Delta]laser", " ", "N\[Delta]laser"}]}], 
+                 ")"}]}]}], 
+           RowBox[{
+             RowBox[{"(", 
+               RowBox[{
+                 RowBox[{"-", "1"}], "+", "Gclf2f"}], ")"}], " ", 
+             RowBox[{"(", 
+               RowBox[{
+                 RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}]}]], 
+          HoldForm]],
+        Annotation[#, 
+         HoldForm[(-1 + $CellContext`Gclf2f)^(-1) (-1 + \
+$CellContext`G\[Delta]laser)^(-1) ($CellContext`Gclf1f ($CellContext`Nclf + \
+$CellContext`Nclf1f - $CellContext`Gclf2f $CellContext`Nclf1f + \
+$CellContext`Gclf2f $CellContext`Nclf2f - $CellContext`Nifo) - (-1 + \
+$CellContext`Gclf2f) ((-1 + $CellContext`G\[Delta]laser) $CellContext`Nifo + \
+$CellContext`Nlaser - $CellContext`G\[Delta]laser $CellContext`Npsl + \
+$CellContext`Npump - $CellContext`G\[Delta]laser $CellContext`Npump + \
+$CellContext`G\[Delta]laser $CellContext`N\[Delta]laser))], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Power", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 6],
+         TagBox[
+          FractionBox["1", 
+           RowBox[{
+             RowBox[{"-", "1"}], "+", "Gclf2f"}]], HoldForm]],
+        Annotation[#, 
+         HoldForm[(-1 + $CellContext`Gclf2f)^(-1)], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Plus", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 7],
+         TagBox[
+          RowBox[{
+            RowBox[{"-", "1"}], "+", "Gclf2f"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1 + $CellContext`Gclf2f], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox[
+             RowBox[{"-", "1"}],
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 8],
+         TagBox[
+          RowBox[{"-", "1"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Gclf2f",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 9],
+         TagBox["Gclf2f", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Gclf2f], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox[
+             RowBox[{"-", "1"}],
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 10],
+         TagBox[
+          RowBox[{"-", "1"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Power", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 11],
+         TagBox[
+          FractionBox["1", 
+           RowBox[{
+             RowBox[{"-", "1"}], "+", "G\[Delta]laser"}]], HoldForm]],
+        Annotation[#, 
+         HoldForm[(-1 + $CellContext`G\[Delta]laser)^(-1)], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Plus", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 12],
+         TagBox[
+          RowBox[{
+            RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1 + $CellContext`G\[Delta]laser], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox[
+             RowBox[{"-", "1"}],
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 13],
+         TagBox[
+          RowBox[{"-", "1"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["G\[Delta]laser",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 14],
+         TagBox["G\[Delta]laser", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`G\[Delta]laser], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox[
+             RowBox[{"-", "1"}],
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 15],
+         TagBox[
+          RowBox[{"-", "1"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Plus", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 16],
+         TagBox[
+          RowBox[{
+            RowBox[{"Gclf1f", " ", 
+              RowBox[{"(", 
+                RowBox[{"Nclf", "+", "Nclf1f", "-", 
+                  RowBox[{"Gclf2f", " ", "Nclf1f"}], "+", 
+                  RowBox[{"Gclf2f", " ", "Nclf2f"}], "-", "Nifo"}], ")"}]}], 
+            "-", 
+            RowBox[{
+              RowBox[{"(", 
+                RowBox[{
+                  RowBox[{"-", "1"}], "+", "Gclf2f"}], ")"}], " ", 
+              RowBox[{"(", 
+                RowBox[{
+                  RowBox[{
+                    RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}], " ", 
+                    "Nifo"}], "+", "Nlaser", "-", 
+                  RowBox[{"G\[Delta]laser", " ", "Npsl"}], "+", "Npump", "-", 
+                  
+                  RowBox[{"G\[Delta]laser", " ", "Npump"}], "+", 
+                  RowBox[{"G\[Delta]laser", " ", "N\[Delta]laser"}]}], 
+                ")"}]}]}], HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Gclf1f ($CellContext`Nclf + \
+$CellContext`Nclf1f - $CellContext`Gclf2f $CellContext`Nclf1f + \
+$CellContext`Gclf2f $CellContext`Nclf2f - $CellContext`Nifo) - (-1 + \
+$CellContext`Gclf2f) ((-1 + $CellContext`G\[Delta]laser) $CellContext`Nifo + \
+$CellContext`Nlaser - $CellContext`G\[Delta]laser $CellContext`Npsl + \
+$CellContext`Npump - $CellContext`G\[Delta]laser $CellContext`Npump + \
+$CellContext`G\[Delta]laser $CellContext`N\[Delta]laser)], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Times", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 17],
+         TagBox[
+          RowBox[{"Gclf1f", " ", 
+            RowBox[{"(", 
+              RowBox[{"Nclf", "+", "Nclf1f", "-", 
+                RowBox[{"Gclf2f", " ", "Nclf1f"}], "+", 
+                RowBox[{"Gclf2f", " ", "Nclf2f"}], "-", "Nifo"}], ")"}]}], 
+          HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Gclf1f ($CellContext`Nclf + \
+$CellContext`Nclf1f - $CellContext`Gclf2f $CellContext`Nclf1f + \
+$CellContext`Gclf2f $CellContext`Nclf2f - $CellContext`Nifo)], "Tooltip"]& ], 
+       
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Gclf1f",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 18],
+         TagBox["Gclf1f", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Gclf1f], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Plus", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 19],
+         TagBox[
+          RowBox[{"Nclf", "+", "Nclf1f", "-", 
+            RowBox[{"Gclf2f", " ", "Nclf1f"}], "+", 
+            RowBox[{"Gclf2f", " ", "Nclf2f"}], "-", "Nifo"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Nclf + $CellContext`Nclf1f - \
+$CellContext`Gclf2f $CellContext`Nclf1f + $CellContext`Gclf2f \
+$CellContext`Nclf2f - $CellContext`Nifo], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Nclf",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 20],
+         TagBox["Nclf", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Nclf], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Nclf1f",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 21],
+         TagBox["Nclf1f", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Nclf1f], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Times", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 22],
+         TagBox[
+          RowBox[{
+            RowBox[{"-", "Gclf2f"}], " ", "Nclf1f"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-$CellContext`Gclf2f $CellContext`Nclf1f], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox[
+             RowBox[{"-", "1"}],
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 23],
+         TagBox[
+          RowBox[{"-", "1"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Gclf2f",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 24],
+         TagBox["Gclf2f", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Gclf2f], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Nclf1f",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 25],
+         TagBox["Nclf1f", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Nclf1f], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Times", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 26],
+         TagBox[
+          RowBox[{"Gclf2f", " ", "Nclf2f"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Gclf2f $CellContext`Nclf2f], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Gclf2f",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 27],
+         TagBox["Gclf2f", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Gclf2f], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Nclf2f",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 28],
+         TagBox["Nclf2f", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Nclf2f], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Times", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 29],
+         TagBox[
+          RowBox[{"-", "Nifo"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-$CellContext`Nifo], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox[
+             RowBox[{"-", "1"}],
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 30],
+         TagBox[
+          RowBox[{"-", "1"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Nifo",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 31],
+         TagBox["Nifo", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Nifo], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Times", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 32],
+         TagBox[
+          RowBox[{
+            RowBox[{"-", 
+              RowBox[{"(", 
+                RowBox[{
+                  RowBox[{"-", "1"}], "+", "Gclf2f"}], ")"}]}], " ", 
+            RowBox[{"(", 
+              RowBox[{
+                RowBox[{
+                  RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}], " ", 
+                  "Nifo"}], "+", "Nlaser", "-", 
+                RowBox[{"G\[Delta]laser", " ", "Npsl"}], "+", "Npump", "-", 
+                RowBox[{"G\[Delta]laser", " ", "Npump"}], "+", 
+                RowBox[{"G\[Delta]laser", " ", "N\[Delta]laser"}]}], ")"}]}], 
+          HoldForm]],
+        Annotation[#, 
+         HoldForm[-(-1 + $CellContext`Gclf2f) ((-1 + \
+$CellContext`G\[Delta]laser) $CellContext`Nifo + $CellContext`Nlaser - \
+$CellContext`G\[Delta]laser $CellContext`Npsl + $CellContext`Npump - \
+$CellContext`G\[Delta]laser $CellContext`Npump + $CellContext`G\[Delta]laser \
+$CellContext`N\[Delta]laser)], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox[
+             RowBox[{"-", "1"}],
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 33],
+         TagBox[
+          RowBox[{"-", "1"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Plus", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 34],
+         TagBox[
+          RowBox[{
+            RowBox[{"-", "1"}], "+", "Gclf2f"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1 + $CellContext`Gclf2f], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox[
+             RowBox[{"-", "1"}],
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 35],
+         TagBox[
+          RowBox[{"-", "1"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Gclf2f",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 36],
+         TagBox["Gclf2f", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Gclf2f], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Plus", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 37],
+         TagBox[
+          RowBox[{
+            RowBox[{
+              RowBox[{"(", 
+                RowBox[{
+                  RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}], " ", 
+              "Nifo"}], "+", "Nlaser", "-", 
+            RowBox[{"G\[Delta]laser", " ", "Npsl"}], "+", "Npump", "-", 
+            RowBox[{"G\[Delta]laser", " ", "Npump"}], "+", 
+            RowBox[{"G\[Delta]laser", " ", "N\[Delta]laser"}]}], HoldForm]],
+        Annotation[#, 
+         HoldForm[(-1 + $CellContext`G\[Delta]laser) $CellContext`Nifo + \
+$CellContext`Nlaser - $CellContext`G\[Delta]laser $CellContext`Npsl + \
+$CellContext`Npump - $CellContext`G\[Delta]laser $CellContext`Npump + \
+$CellContext`G\[Delta]laser $CellContext`N\[Delta]laser], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Times", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 38],
+         TagBox[
+          RowBox[{
+            RowBox[{"(", 
+              RowBox[{
+                RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], ")"}], " ", 
+            "Nifo"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[(-1 + $CellContext`G\[Delta]laser) $CellContext`Nifo], 
+         "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Plus", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 39],
+         TagBox[
+          RowBox[{
+            RowBox[{"-", "1"}], "+", "G\[Delta]laser"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1 + $CellContext`G\[Delta]laser], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox[
+             RowBox[{"-", "1"}],
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 40],
+         TagBox[
+          RowBox[{"-", "1"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["G\[Delta]laser",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 41],
+         TagBox["G\[Delta]laser", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`G\[Delta]laser], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Nifo",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 42],
+         TagBox["Nifo", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Nifo], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Nlaser",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 43],
+         TagBox["Nlaser", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Nlaser], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Times", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 44],
+         TagBox[
+          RowBox[{
+            RowBox[{"-", "G\[Delta]laser"}], " ", "Npsl"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-$CellContext`G\[Delta]laser $CellContext`Npsl], 
+         "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox[
+             RowBox[{"-", "1"}],
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 45],
+         TagBox[
+          RowBox[{"-", "1"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["G\[Delta]laser",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 46],
+         TagBox["G\[Delta]laser", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`G\[Delta]laser], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Npsl",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 47],
+         TagBox["Npsl", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Npsl], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Npump",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 48],
+         TagBox["Npump", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Npump], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Times", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 49],
+         TagBox[
+          RowBox[{
+            RowBox[{"-", "G\[Delta]laser"}], " ", "Npump"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-$CellContext`G\[Delta]laser $CellContext`Npump], 
+         "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox[
+             RowBox[{"-", "1"}],
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 50],
+         TagBox[
+          RowBox[{"-", "1"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[-1], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["G\[Delta]laser",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 51],
+         TagBox["G\[Delta]laser", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`G\[Delta]laser], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["Npump",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 52],
+         TagBox["Npump", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`Npump], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox["Times", "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 53],
+         TagBox[
+          RowBox[{"G\[Delta]laser", " ", "N\[Delta]laser"}], HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`G\[Delta]laser $CellContext`N\[Delta]laser], 
+         "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["G\[Delta]laser",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 54],
+         TagBox["G\[Delta]laser", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`G\[Delta]laser], "Tooltip"]& ], 
+       TagBox[
+        TooltipBox[InsetBox[
+          FrameBox[
+           StyleBox[
+            TagBox["N\[Delta]laser",
+             HoldForm], "StandardForm", "Output",
+            StripOnInput->False,
+            LineColor->GrayLevel[0],
+            FrontFaceColor->GrayLevel[0],
+            BackFaceColor->GrayLevel[0],
+            GraphicsColor->GrayLevel[0],
+            FontSize->Scaled[0.01],
+            FontColor->GrayLevel[0]],
+           Background->RGBColor[1., 1., 0.871],
+           FrameMargins->1.,
+           FrameStyle->GrayLevel[0.5],
+           StripOnInput->False], 55],
+         TagBox["N\[Delta]laser", HoldForm]],
+        Annotation[#, 
+         HoldForm[$CellContext`N\[Delta]laser], "Tooltip"]& ]}}],
+    Annotation[#, VertexCoordinateRules -> CompressedData["
+1:eJxTTMoPSmViYGAwB2IQfVZ+4hFlQwaHk/URlT9WCjrA+F9C5grwp/PD+aGr
+OvV0q7gd/kzhW55a+sd++/9SH+9edgeZr7O2TlFncoDxIfru20uEJmVlLmB2
++ADmn7eHiP+3Z4CCHWD13+1h6mH8bWD6OVz9Nqg4zDwI/Rku/xlMv0fT/x3O
+DwG7+zdcPcQ/Ag4w806A/c3ogGref7h+mDpU817b/4Dam66VE31r2lc4f0n9
+ZPl5BX9xyN9Hk79vX5B196PBUiYHGD/u1a8jzR0cDjD9fKIfLwtNYoPLr93P
+su1LHRecD/MPTL13lsSMa9l8cPlSLjHbGB1BOB8SPuJw/8LkYf47cl9e76yS
+MJwPiV8huPk5p5YsY5UTgfO/f7kabfVOFq5+1/x108tExODywls15e0kReH2
+w/TD0gFMPYyf1GUssJ5fHK6eq3RHx3MuCbh5jKbunyb8kYLzN8bbMiqwScLV
+o8rftw/gCnzM+FkGB/+9fXnUpkcf8xXg/Pn3o64UvZSDq0eVv28v52oerZWt
+COdLLf3H//+xElz/Mf09l5PSlODyeVKOPrMTleF8AKZYeZA=
+      "]]& ],
+   AspectRatio->NCache[Rational[2, 9] 5^Rational[1, 2], 0.49690399499995325`],
+   
+   FormatType:>StandardForm,
+   FrameTicks->Automatic,
+   ImageSize->{1016.4453125, Automatic},
+   PlotRange->All,
+   PlotRangePadding->Scaled[0.1]], "\[IndentingNewLine]"}]], "Input",
+ CellChangeTimes->{{3.769806285713624*^9, 3.76980630732465*^9}, 
+   3.7698118103768873`*^9},ExpressionUUID->"07afc578-288b-45f6-a288-\
+5295264946af"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.769685688234396*^9, 
+  3.769685688919029*^9}},ExpressionUUID->"bf5851f1-c141-432d-b901-\
+a9f6b02cb17d"]
+},
+WindowSize->{1285, 622},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"11.3 for Mac OS X x86 (32-bit, 64-bit Kernel) (March 5, \
+2018)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 1178, 25, 136, "Input",ExpressionUUID->"83c8fd8b-3ac1-4e8c-abb7-3f351e61e043"],
+Cell[CellGroupData[{
+Cell[1761, 49, 2335, 48, 220, "Input",ExpressionUUID->"eb7c1666-deb7-4b87-8c47-fc94cc8742a8"],
+Cell[4099, 99, 1172, 29, 56, "Output",ExpressionUUID->"36fb5153-1362-4273-934a-c4b4c4381a0c"],
+Cell[5274, 130, 1756, 51, 60, "Output",ExpressionUUID->"b25dfb2c-37ce-4a90-b5be-ae47f1604b9a"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7067, 186, 181, 3, 30, "Input",ExpressionUUID->"4d51ca00-0757-4fcc-b2f3-bb3b55685c39"],
+Cell[7251, 191, 1679, 49, 60, "Output",ExpressionUUID->"3386a152-7c86-4e52-a965-b4df51d2e10c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8967, 245, 217, 4, 30, "Input",ExpressionUUID->"fed32cbe-1199-4848-9eb8-392806a3aea5"],
+Cell[9187, 251, 1293, 38, 60, "Output",ExpressionUUID->"a317364f-4f1b-4b13-86b3-677efdcdd3fc"]
+}, Open  ]],
+Cell[10495, 292, 156, 3, 30, "Input",ExpressionUUID->"2f779cae-d0a1-4269-8d20-f2417eabdd0f"],
+Cell[10654, 297, 311, 6, 30, "Input",ExpressionUUID->"083d42d1-756b-4acc-b2d9-667e6f4bd907"],
+Cell[10968, 305, 4835, 139, 179, InheritFromParent,ExpressionUUID->"8bfa26de-d306-4109-b568-7e33ca9d7e74"],
+Cell[15806, 446, 4863, 140, 179, InheritFromParent,ExpressionUUID->"95b5a2cd-e4ed-45e7-b12b-2f2211faa63d"],
+Cell[20672, 588, 152, 3, 30, InheritFromParent,ExpressionUUID->"0083a0de-8232-4e31-b433-8389b2c3cec3"],
+Cell[20827, 593, 416, 10, 30, "Input",ExpressionUUID->"7d644f45-3eab-4224-8e86-e572051043bc"],
+Cell[21246, 605, 264, 5, 30, "Input",ExpressionUUID->"520e9ed5-862d-4810-9562-ff7d6c3c92a3"],
+Cell[21513, 612, 1329, 37, 50, InheritFromParent,ExpressionUUID->"df802bf1-9931-4dcf-be3b-57167b56b522"],
+Cell[22845, 651, 52988, 1391, 557, InheritFromParent,ExpressionUUID->"07afc578-288b-45f6-a288-5295264946af"],
+Cell[75836, 2044, 152, 3, 30, "Input",ExpressionUUID->"bf5851f1-c141-432d-b901-a9f6b02cb17d"]
+}
+]
+*)
+

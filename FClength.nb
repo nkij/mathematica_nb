@@ -1,0 +1,264 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      9038,        256]
+NotebookOptionsPosition[      6875,        211]
+NotebookOutlinePosition[      7271,        227]
+CellTagsIndexPosition[      7228,        224]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["FC cavity length", "Section",
+ CellChangeTimes->{{3.878752079281341*^9, 
+  3.8787520836349983`*^9}},ExpressionUUID->"61c6a7b7-8430-4087-ad86-\
+7bc918745c55"],
+
+Cell["\<\
+using the way of the best method \
+(https://alog.ligo-wa.caltech.edu/aLOG/index.php?callRep=9626)
+FC2 position https://alog.ligo-wa.caltech.edu/aLOG/index.php?callRep=65509
+FC1 position https://alog.ligo-wa.caltech.edu/aLOG/index.php?callRep=62917
+\
+\>", "Text",
+ CellChangeTimes->{{3.8787521224587393`*^9, 3.8787521366890383`*^9}, {
+  3.8787523075137453`*^9, 
+  3.878752327145314*^9}},ExpressionUUID->"65d73113-eb88-4b13-a1fc-\
+fe8fdfa305d2"],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.8787520900700197`*^9, 
+  3.878752092601128*^9}},ExpressionUUID->"0fa5f651-c03f-420b-8b07-\
+39a5be3a4a81"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"fmea", "=", "41781168"}], " ", ";", " ", 
+  RowBox[{"(*", 
+   RowBox[{
+   "measured", " ", "frequency", " ", "where", " ", "injected", " ", "1", 
+    "kHz", " ", "signal", " ", "stops", " ", "showing", " ", "up", " ", "on", 
+    " ", "the", " ", 
+    RowBox[{"scope", "/", "minimal"}], " ", "transfer", " ", "function"}], 
+   "*)"}], "\n", 
+  RowBox[{"c", "=", "299792458"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"n", "=", "83"}], ";", " ", 
+  RowBox[{"(*", 
+   RowBox[{
+   "how", " ", "many", " ", "FSR", " ", "away", " ", "we", " ", "think", " ", 
+    "we", " ", "were"}], "*)"}], "\[IndentingNewLine]", "\n", 
+  RowBox[{"FClength", " ", "=", 
+   FractionBox[
+    RowBox[{"c", " ", "n"}], 
+    RowBox[{"2", " ", "fmea"}]]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"N", "[", 
+  RowBox[{"FClength", ",", " ", "9"}], "]"}]}], "Input",
+ CellChangeTimes->{{3.878752150773849*^9, 3.878752234108632*^9}, {
+  3.8787527014203663`*^9, 3.8787527044603987`*^9}, {3.878756138256741*^9, 
+  3.878756263261174*^9}, {3.878756297358877*^9, 3.8787562978088923`*^9}, {
+  3.878756413307788*^9, 3.8787564647959623`*^9}},
+ CellLabel->
+  "In[603]:=",ExpressionUUID->"05b94037-e594-4093-ac55-b5fa1a8f1392"],
+
+Cell[BoxData["297.7749929585501295703`9."], "Output",
+ CellChangeTimes->{
+  3.8787563063262177`*^9, {3.878756413829505*^9, 3.878756465093582*^9}},
+ CellLabel->
+  "Out[605]=",ExpressionUUID->"0cb44b40-299f-487b-9e44-46f32bdf26e3"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.87875640890978*^9, 
+  3.878756410446455*^9}},ExpressionUUID->"651de6ad-11ea-471f-a595-\
+2b0ef3bd4d4a"],
+
+Cell["The uncertainty was + -2 Hz", "Text",
+ CellChangeTimes->{{3.878752494256126*^9, 
+  3.878752501951469*^9}},ExpressionUUID->"24d89d00-ef45-46db-9040-\
+2c115bc320a4"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"fmeaplus", " ", "=", " ", 
+   RowBox[{"41.781170", " ", 
+    SuperscriptBox["10", "6"]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fmeaminus", " ", "=", " ", 
+   RowBox[{"41.781166", " ", 
+    SuperscriptBox["10", "6"]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"FClengthplus", " ", "=", " ", 
+  RowBox[{"InputForm", "[", 
+   FractionBox[
+    RowBox[{"c", " ", "n"}], 
+    RowBox[{"2", " ", "fmeaplus"}]], "]"}]}]}], "Input",
+ CellChangeTimes->{{3.878752508670938*^9, 3.878752590328179*^9}, 
+   3.878752623772443*^9, {3.878752667533038*^9, 3.8787526696136093`*^9}, {
+   3.878752708679021*^9, 3.878752712111176*^9}},
+ CellLabel->
+  "In[533]:=",ExpressionUUID->"335ba492-2424-46b6-8d10-aca6a8bf759a"],
+
+Cell["297.7749787045217", "Output",
+ CellChangeTimes->{{3.878752590614983*^9, 3.878752624108279*^9}, 
+   3.8787526708418503`*^9, 3.8787527123410997`*^9},
+ CellLabel->
+  "Out[535]//InputForm=",ExpressionUUID->"0bc7db20-acbc-407a-ac39-\
+1ba3929f975c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FClengthminus", " ", "=", " ", 
+  RowBox[{"InputForm", "[", 
+   FractionBox[
+    RowBox[{"c", " ", "n"}], 
+    RowBox[{"2", " ", "fmeaminus"}]], "]"}]}]], "Input",
+ CellChangeTimes->{{3.878752637658881*^9, 3.87875263918439*^9}, {
+  3.878752674440173*^9, 3.878752676438813*^9}, {3.878752715049432*^9, 
+  3.878752717945018*^9}},
+ CellLabel->
+  "In[536]:=",ExpressionUUID->"61c91366-9cc6-42ed-9917-73eb9bd8b227"],
+
+Cell["297.7750072125799", "Output",
+ CellChangeTimes->{3.8787526397165956`*^9, 3.8787526766584873`*^9, 
+  3.878752718174202*^9},
+ CellLabel->
+  "Out[536]//InputForm=",ExpressionUUID->"b9027fd4-bda7-4a6c-b98e-\
+1679aaa911ec"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"297.7749929585501", "-", "297.7749787045217"}]], "Input",
+ CellChangeTimes->{{3.8787527911296988`*^9, 3.878752794804843*^9}},
+ CellLabel->
+  "In[540]:=",ExpressionUUID->"7f0fa53b-95c7-4580-ab9e-404ed2ac0517"],
+
+Cell[BoxData["0.000014254028428695165`"], "Output",
+ CellChangeTimes->{3.878752795304468*^9},
+ CellLabel->
+  "Out[540]=",ExpressionUUID->"9c8bedfd-8db3-498b-bfd8-246c668f1de6"]
+}, Open  ]],
+
+Cell["\<\
+
+FC positions measured by survey team\
+\>", "Text",
+ CellChangeTimes->{{3.878752430989723*^9, 3.8787524455051613`*^9}, {
+  3.878752826307805*^9, 
+  3.87875282660214*^9}},ExpressionUUID->"aee538af-9d1e-4a55-a354-\
+e8da5326744d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"FC1Y", " ", "=", " ", 
+   RowBox[{
+    RowBox[{"-", "18577.1"}], " ", 
+    SuperscriptBox["10", 
+     RowBox[{"-", "3"}]]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"FC2Y", " ", "=", " ", 
+   RowBox[{"279193.3", " ", 
+    SuperscriptBox["10", 
+     RowBox[{"-", "3"}]]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"FC2Y", "-", "FC1Y"}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{3.878752391184586*^9, 3.878752475191573*^9}},
+ CellLabel->
+  "In[511]:=",ExpressionUUID->"540ca04e-d55b-40dd-8f79-9c63c0037a39"],
+
+Cell[BoxData["297.7704`"], "Output",
+ CellChangeTimes->{{3.878752470455215*^9, 3.878752475482175*^9}},
+ CellLabel->
+  "Out[513]=",ExpressionUUID->"12dacfb5-20a2-4b15-a3ad-d25a15e0b00a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ SqrtBox[
+  RowBox[{
+   SuperscriptBox["16.4", "2"], "+", 
+   SuperscriptBox["2.7", "2"]}]]], "Input",
+ CellChangeTimes->{{3.878757169341189*^9, 3.878757178183627*^9}},
+ CellLabel->
+  "In[606]:=",ExpressionUUID->"72131e3a-8789-46d9-ae22-172dd434d33d"],
+
+Cell[BoxData["16.62077013859466`"], "Output",
+ CellChangeTimes->{3.878757178662966*^9},
+ CellLabel->
+  "Out[606]=",ExpressionUUID->"3c732da7-9d42-4907-aaac-f3fa8d677281"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{808, 666},
+WindowMargins->{{12, Automatic}, {Automatic, 24}},
+FrontEndVersion->"13.0 for Mac OS X ARM (64-bit) (February 4, 2022)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"9725cc39-5514-4e88-83c9-1048c3dacd10"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 163, 3, 67, "Section",ExpressionUUID->"61c6a7b7-8430-4087-ad86-7bc918745c55"],
+Cell[746, 27, 453, 10, 104, "Text",ExpressionUUID->"65d73113-eb88-4b13-a1fc-fe8fdfa305d2"],
+Cell[1202, 39, 154, 3, 30, "Input",ExpressionUUID->"0fa5f651-c03f-420b-8b07-39a5be3a4a81"],
+Cell[CellGroupData[{
+Cell[1381, 46, 1217, 28, 176, "Input",ExpressionUUID->"05b94037-e594-4093-ac55-b5fa1a8f1392"],
+Cell[2601, 76, 229, 4, 34, "Output",ExpressionUUID->"0cb44b40-299f-487b-9e44-46f32bdf26e3"]
+}, Open  ]],
+Cell[2845, 83, 151, 3, 30, "Input",ExpressionUUID->"651de6ad-11ea-471f-a595-2b0ef3bd4d4a"],
+Cell[2999, 88, 169, 3, 35, "Text",ExpressionUUID->"24d89d00-ef45-46db-9040-2c115bc320a4"],
+Cell[CellGroupData[{
+Cell[3193, 95, 749, 18, 92, "Input",ExpressionUUID->"335ba492-2424-46b6-8d10-aca6a8bf759a"],
+Cell[3945, 115, 249, 5, 45, "Output",ExpressionUUID->"0bc7db20-acbc-407a-ac39-1ba3929f975c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4231, 125, 433, 10, 46, "Input",ExpressionUUID->"61c91366-9cc6-42ed-9917-73eb9bd8b227"],
+Cell[4667, 137, 224, 5, 45, "Output",ExpressionUUID->"b9027fd4-bda7-4a6c-b98e-1679aaa911ec"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4928, 147, 232, 4, 30, "Input",ExpressionUUID->"7f0fa53b-95c7-4580-ab9e-404ed2ac0517"],
+Cell[5163, 153, 176, 3, 34, "Output",ExpressionUUID->"9c8bedfd-8db3-498b-bfd8-246c668f1de6"]
+}, Open  ]],
+Cell[5354, 159, 237, 7, 58, "Text",ExpressionUUID->"aee538af-9d1e-4a55-a354-e8da5326744d"],
+Cell[CellGroupData[{
+Cell[5616, 170, 568, 15, 94, "Input",ExpressionUUID->"540ca04e-d55b-40dd-8f79-9c63c0037a39"],
+Cell[6187, 187, 185, 3, 34, "Output",ExpressionUUID->"12dacfb5-20a2-4b15-a3ad-d25a15e0b00a"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6409, 195, 265, 7, 34, "Input",ExpressionUUID->"72131e3a-8789-46d9-ae22-172dd434d33d"],
+Cell[6677, 204, 170, 3, 34, "Output",ExpressionUUID->"3c732da7-9d42-4907-aaac-f3fa8d677281"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

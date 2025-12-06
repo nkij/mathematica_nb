@@ -1,0 +1,538 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 10.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     20086,        529]
+NotebookOptionsPosition[     19373,        502]
+NotebookOutlinePosition[     19714,        517]
+CellTagsIndexPosition[     19671,        514]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{"(*", 
+  RowBox[{
+  "Mathematica", " ", "book", " ", "for", " ", "calucating", " ", "stablity", 
+   " ", "and", " ", "other", " ", "parameters", " ", "from", " ", "simple", 
+   " ", "two", " ", "mirror", " ", "cavity", " ", "for", " ", "SHG", 
+   "\[IndentingNewLine]", "Author", " ", "Andrew", " ", "Wade", 
+   "\[IndentingNewLine]", "Date", " ", "19", " ", "Jan", " ", "2016", 
+   "\[IndentingNewLine]", "Mods"}], " ", "\[IndentingNewLine]", 
+  "*)"}]], "Input",
+ CellChangeTimes->{{3.662194252675454*^9, 3.662194319651943*^9}}],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], " ", 
+  RowBox[{"(*", 
+   RowBox[{"Clear", " ", "al", " ", "variables"}], "*)"}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+   "Set", " ", "up", " ", "some", " ", "standard", " ", "functions", " ", 
+    "for", " ", "extracting", " ", "beam", " ", "characteristics", " ", 
+    "from", " ", "ABCD", " ", "matrixes"}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"m", "[", "M_", "]"}], " ", ":=", " ", 
+    RowBox[{
+     RowBox[{"Tr", "[", "M", "]"}], "/", "2"}]}], ";"}], " ", 
+  RowBox[{"(*", 
+   RowBox[{
+   "Compute", " ", "stablity", " ", "from", " ", "matrix", " ", "trace"}], 
+   "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"qainverse", "[", "M_", "]"}], ":=", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"M", "[", 
+         RowBox[{"[", 
+          RowBox[{"2", ",", "2"}], "]"}], "]"}], "-", 
+        RowBox[{"M", "[", 
+         RowBox[{"[", 
+          RowBox[{"1", ",", "1"}], "]"}], "]"}]}], ")"}], "/", 
+      RowBox[{"(", 
+       RowBox[{"2", "*", 
+        RowBox[{"M", "[", 
+         RowBox[{"[", 
+          RowBox[{"1", ",", "2"}], "]"}], "]"}]}], ")"}]}], "-", 
+     RowBox[{"I", "*", 
+      RowBox[{
+       RowBox[{"Sqrt", "[", 
+        RowBox[{"1", "-", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"Tr", "[", "M", "]"}], "/", "2"}], ")"}], "^", "2"}]}], 
+        "]"}], "/", 
+       RowBox[{"M", "[", 
+        RowBox[{"[", 
+         RowBox[{"1", ",", "2"}], "]"}], "]"}]}]}]}]}], ";"}], " ", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Find", " ", "inverse", " ", "q"}], "-", 
+    RowBox[{
+    "parameter", " ", "from", " ", "round", " ", "trip", " ", "ABCD", " ", 
+     "elements"}]}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"w2a", "[", "qainverse_", "]"}], ":=", 
+   RowBox[{"Sqrt", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"\[Lambda]", "/", "nKTP"}], "/", "\[Pi]"}], "/", 
+     RowBox[{"Im", "[", "qainverse", "]"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{3.662193760073318*^9, 3.662195421090495*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Standard", " ", "ABCD", " ", "matrixes"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"MProp", "[", "L_", "]"}], ":=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"1", ",", "L"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"0", ",", "1"}], "}"}]}], "}"}]}], " ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "General", " ", "Propergation", " ", "in", " ", "or", " ", "out", " ", 
+     "of", " ", "medium"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"MRIChange", "[", 
+     RowBox[{"n1_", ",", "n2_"}], "]"}], " ", ":=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"1", ",", "0"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", 
+        RowBox[{"n1", "/", "n2"}]}], "}"}]}], "}"}]}], " ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Change", " ", "of", " ", "refractive", " ", "index"}], ",", " ", 
+     RowBox[{
+     "this", " ", "adjusts", " ", "the", " ", "angle", " ", "of", " ", 
+      "beams"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+       "n1", " ", "is", " ", "initial", " ", "refractivy", " ", "index"}], 
+       " ", "&"}], " ", "n2", " ", "is", " ", "the", " ", "final", " ", 
+      "refractive", " ", "index"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"MMirT", "[", 
+     RowBox[{"R_", ",", "\[Theta]_"}], "]"}], ":=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"1", ",", "0"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"2", "/", 
+         RowBox[{"(", 
+          RowBox[{"R", "*", 
+           RowBox[{"Cos", "[", "\[Theta]", "]"}]}], ")"}]}], ",", "1"}], 
+       "}"}]}], "}"}]}], " ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Curved", " ", "miror", " ", "reflectivity", " ", "of", " ", "tangential",
+      " ", 
+     RowBox[{"(", 
+      RowBox[{"horizontal", " ", "plane"}], ")"}]}], " ", "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"MMirS", "[", 
+     RowBox[{"R_", ",", "\[Theta]_"}], "]"}], ":=", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"1", ",", "0"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"2", "/", 
+         RowBox[{"(", 
+          RowBox[{"R", "/", 
+           RowBox[{"Cos", "[", "\[Theta]", "]"}]}], ")"}]}], ",", "1"}], 
+       "}"}]}], "}"}], " ", 
+    RowBox[{"(*", 
+     RowBox[{
+     "Curved", " ", "miror", " ", "reflectivity", " ", "of", " ", "sagittal", 
+      " ", 
+      RowBox[{"(", 
+       RowBox[{"vertical", " ", "plane"}], ")"}]}], " ", 
+     "*)"}]}]}]}]], "Input",
+ CellChangeTimes->{{3.662193125986814*^9, 3.662193146742247*^9}, {
+  3.66219468733856*^9, 3.662194697834811*^9}}],
+
+Cell[BoxData[
+ RowBox[{"\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+   "Define", " ", "a", " ", "bunch", " ", "of", " ", "matrixes", " ", 
+    "steping", " ", "around", " ", "the", " ", "cavity", " ", "starting", " ",
+     "at", " ", "the", " ", "cavity", " ", "waist"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+   "Setting", " ", "up", " ", "the", " ", "model", " ", "for", " ", "an", " ",
+     "SHG", " ", "cavity"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"M1", " ", "=", " ", 
+     RowBox[{"MProp", "[", 
+      RowBox[{"Lcrystal", "/", "2"}], "]"}]}], ";"}], " ", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Propergate", " ", "out", " ", "from", " ", "the", " ", "centre", " ", 
+     "of", " ", "the", " ", "crystal"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"M2", " ", "=", " ", 
+     RowBox[{"MRIChange", "[", 
+      RowBox[{"nKTP", ",", "nAir"}], "]"}]}], ";", " ", 
+    RowBox[{"(*", 
+     RowBox[{"Change", " ", "from", " ", "KTP", " ", "to", " ", "air"}], 
+     "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"M3", " ", "=", " ", 
+     RowBox[{"MProp", "[", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"Lcavity", "-", "Lcrystal"}], ")"}], "/", "2"}], "]"}]}], ";",
+     " ", 
+    RowBox[{"(*", 
+     RowBox[{
+     "Propogate", " ", "the", " ", "rest", " ", "of", " ", "the", " ", 
+      "distance", " ", "to", " ", "the", " ", "mirror"}], "*)"}], 
+    "\[IndentingNewLine]", 
+    RowBox[{"M4", " ", "=", " ", 
+     RowBox[{"MMirT", "[", 
+      RowBox[{"Rmirror", ",", "0"}], "]"}]}], ";", " ", 
+    RowBox[{"(*", 
+     RowBox[{
+      RowBox[{
+      "Reflect", " ", "of", " ", "mirror", " ", "assuming", " ", "normal", 
+       " ", "incidence"}], ",", " ", 
+      RowBox[{
+      "in", " ", "this", " ", "case", " ", "choise", " ", "of", " ", 
+       "tangential", " ", "or", " ", "sagital", " ", "planes", " ", "doesnt", 
+       " ", "matter"}], ",", " ", 
+      RowBox[{"they", " ", "are", " ", "the", " ", "same"}]}], "*)"}], 
+    "\[IndentingNewLine]", 
+    RowBox[{"M5", " ", "=", " ", 
+     RowBox[{"MProp", "[", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"Lcavity", "-", "Lcrystal"}], ")"}], "/", "2"}], "]"}]}], ";",
+     " ", 
+    RowBox[{"(*", 
+     RowBox[{"Back", " ", "to", " ", "crytal", " ", "surface"}], "*)"}], 
+    "\[IndentingNewLine]", 
+    RowBox[{"M6", " ", "=", " ", 
+     RowBox[{"MRIChange", "[", 
+      RowBox[{"nAir", ",", "nKTP"}], "]"}]}], ";", 
+    RowBox[{"(*", 
+     RowBox[{"Change", " ", "from", " ", "air", " ", "to", " ", "KTP"}], 
+     "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"M7", "  ", "=", " ", 
+     RowBox[{"MProp", "[", 
+      RowBox[{"Lcrystal", "/", "2"}], "]"}]}], ";", " ", 
+    RowBox[{"(*", 
+     RowBox[{
+     "Back", " ", "to", " ", "the", " ", "centre", " ", "of", " ", "the", " ",
+       "crytal"}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"(*", 
+     RowBox[{
+      RowBox[{"And", "..."}], " ", "all", " ", "the", " ", "rest", " ", 
+      "propergating", " ", "back", " ", "the", " ", "other", " ", "way", " ", 
+      "is", " ", "the", " ", "same", " ", "assuming", " ", "the", " ", 
+      "cavity", " ", "is", " ", "symetrtic"}], "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"M8", " ", "=", " ", "M1"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"M9", " ", "=", " ", "M2"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"M10", " ", "=", " ", "M3"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"M11", " ", "=", " ", "M4"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"M12", " ", "=", " ", "M5"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"M13", " ", "=", " ", "M6"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"M14", " ", "=", " ", "M7"}], ";", " ", 
+    RowBox[{"(*", 
+     RowBox[{
+      RowBox[{"I", "'"}], "m", " ", "lazy", " ", "not", " ", "going", " ", 
+      "to", " ", "do", " ", "the", " ", "above", " ", "again"}], "*)"}], 
+    "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"(*", 
+     RowBox[{
+     "Now", " ", "compute", " ", "the", " ", "full", " ", "round", " ", 
+      "trip", " ", "matrix", " ", "whos", " ", "plane", " ", "is", " ", "set",
+       " ", "at", " ", "the", " ", "centre", " ", "of", " ", "the", " ", 
+      "crystal"}], "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"Mrt", " ", "=", " ", 
+     RowBox[{
+     "M14", ".", "M13", ".", "M12", ".", "M11", ".", "M10", ".", "M9", ".", 
+      "M8", ".", "M7", ".", "M6", ".", "M5", ".", "M4", ".", "M3", ".", "M2", 
+      ".", "M1"}]}], ";", 
+    RowBox[{"(*", 
+     RowBox[{
+     "Round", " ", "trip", " ", "matrix", " ", "starting", " ", "at", " ", 
+      "the", " ", "centre", " ", "of", " ", "the", " ", "crystal"}], "*)"}], 
+    "\[IndentingNewLine]"}]}]}]], "Input",
+ CellChangeTimes->{{3.6621929614924393`*^9, 3.662194719693873*^9}, {
+  3.662232904031441*^9, 3.6622329175924206`*^9}, {3.662233041017147*^9, 
+  3.662233041437425*^9}, {3.6622474288335342`*^9, 3.6622474423014507`*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Having", " ", "set", " ", "up", " ", "the", " ", "model", " ", "with", 
+    " ", "the", " ", "round", " ", "trip", " ", "matrix", " ", "we", " ", 
+    "now", " ", "compute", " ", "some", " ", "things"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"UniversalParameters", "=", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"c", "\[Rule]", " ", 
+        RowBox[{"3", "*", 
+         RowBox[{"10", "^", "8"}]}]}], ",", 
+       RowBox[{"\[Lambda]", "\[Rule]", 
+        RowBox[{"1064", "*", 
+         RowBox[{"10", "^", 
+          RowBox[{"-", "9"}]}]}]}], ",", 
+       RowBox[{"nAir", "\[Rule]", " ", "1"}], ",", 
+       RowBox[{"nKTP", "\[Rule]", " ", "1"}]}], "}"}]}], ";", " ", 
+    RowBox[{"(*", 
+     RowBox[{"Universial", " ", "parameters"}], "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"CavityParametersWithNOCRYSTAL", "=", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Lcavity", "\[Rule]", " ", 
+        RowBox[{"33", "*", 
+         RowBox[{"10", "^", 
+          RowBox[{"-", "3"}]}]}]}], ",", 
+       RowBox[{"Rmirror", "\[Rule]", " ", 
+        RowBox[{
+         RowBox[{"-", "15"}], "*", 
+         RowBox[{"10", "^", 
+          RowBox[{"-", "3"}]}]}]}], ",", 
+       RowBox[{"Lcrystal", "\[Rule]", " ", 
+        RowBox[{"10", "*", 
+         RowBox[{"10", "^", 
+          RowBox[{"-", "3"}]}]}]}]}], "}"}]}], ";", " ", 
+    RowBox[{"(*", 
+     RowBox[{
+     "Sub", " ", "a", " ", "version", " ", "of", " ", "this", " ", "in", " ", 
+      "to", " ", "evaluate", " ", "for", " ", "a", " ", "particular", " ", 
+      "cavity"}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"Stablity", " ", "=", " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"N", "[", 
+        RowBox[{"m", "[", "Mrt", "]"}], "]"}], "/.", "UniversalParameters"}], 
+      "/.", "CavityParametersWithNOCRYSTAL"}]}]}], "\[IndentingNewLine]", 
+   RowBox[{"CavityWaist", "  ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"10", "^", "6"}], "*", 
+       RowBox[{"N", "[", 
+        RowBox[{"w2a", "[", 
+         RowBox[{"qainverse", "[", "Mrt", "]"}], "]"}], "]"}]}], "/.", 
+      "UniversalParameters"}], "/.", "CavityParametersWithNOCRYSTAL"}]}], " ", 
+   RowBox[{"(*", 
+    RowBox[{"Find", " ", "waist", " ", "in", " ", "\[Mu]m"}], "*)"}], 
+   "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{3.662194487837534*^9, 3.6621954621536007`*^9}, {
+  3.662232489939249*^9, 3.662232500116988*^9}, {3.6622326479518776`*^9, 
+  3.662232649763077*^9}, {3.6622338237559333`*^9, 3.662233824986748*^9}, {
+  3.6622475865699787`*^9, 3.6622475874115376`*^9}}],
+
+Cell[BoxData["1.8800000000000008`"], "Output",
+ CellChangeTimes->{{3.662195452947629*^9, 3.662195462314926*^9}, 
+   3.662232549731845*^9, 3.6622326609074554`*^9, 3.6622330469660854`*^9, 
+   3.662233825574134*^9, 3.662233859894859*^9, 3.662247463018169*^9, 
+   3.6622475877707753`*^9}],
+
+Cell[BoxData[
+ RowBox[{
+  StyleBox[
+   RowBox[{"Power", "::", "infy"}], "MessageName"], 
+  RowBox[{
+  ":", " "}], "\<\"Infinite expression \[NoBreak]\\!\\(1\\/0.`\\)\[NoBreak] \
+encountered. \\!\\(\\*ButtonBox[\\\"\[RightSkeleton]\\\", \
+ButtonStyle->\\\"Link\\\", ButtonFrame->None, \
+ButtonData:>\\\"paclet:ref/message/General/infy\\\", ButtonNote -> \
+\\\"Power::infy\\\"]\\)\"\>"}]], "Message", "MSG",
+ CellChangeTimes->{3.662247587821808*^9}],
+
+Cell[BoxData["ComplexInfinity"], "Output",
+ CellChangeTimes->{{3.662195452947629*^9, 3.662195462314926*^9}, 
+   3.662232549731845*^9, 3.6622326609074554`*^9, 3.6622330469660854`*^9, 
+   3.662233825574134*^9, 3.662233859894859*^9, 3.662247463018169*^9, 
+   3.6622475878238125`*^9}]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Test", " ", "again", " ", "with", " ", "crystal", " ", "inserted"}], ",",
+     " ", 
+    RowBox[{
+     RowBox[{"doesn", "'"}], "t", " ", "go", " ", "so", " ", "well", " ", 
+     "with", " ", "the", " ", "parameters", " ", "I", " ", "inserted"}]}], 
+   "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"UniversalParameters", "=", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"c", "\[Rule]", " ", 
+        RowBox[{"3", "*", 
+         RowBox[{"10", "^", "8"}]}]}], ",", 
+       RowBox[{"\[Lambda]", "\[Rule]", 
+        RowBox[{"1064", "*", 
+         RowBox[{"10", "^", 
+          RowBox[{"-", "9"}]}]}]}], ",", 
+       RowBox[{"nAir", "\[Rule]", " ", "1"}], ",", 
+       RowBox[{"nKTP", "\[Rule]", " ", "1.7379"}]}], "}"}]}], ";", " ", 
+    RowBox[{"(*", 
+     RowBox[{"Universial", " ", "parameters"}], "*)"}], "\[IndentingNewLine]", 
+    RowBox[{"CavityParametersWithNOCRYSTAL", "=", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Lcavity", "\[Rule]", " ", 
+        RowBox[{"33", "*", 
+         RowBox[{"10", "^", 
+          RowBox[{"-", "3"}]}]}]}], ",", 
+       RowBox[{"Rmirror", "\[Rule]", " ", 
+        RowBox[{
+         RowBox[{"-", "15"}], "*", 
+         RowBox[{"10", "^", 
+          RowBox[{"-", "3"}]}]}]}], ",", 
+       RowBox[{"Lcrystal", "\[Rule]", " ", 
+        RowBox[{"10", "*", 
+         RowBox[{"10", "^", 
+          RowBox[{"-", "3"}]}]}]}]}], "}"}]}], ";", " ", 
+    RowBox[{"(*", 
+     RowBox[{
+     "Sub", " ", "a", " ", "version", " ", "of", " ", "this", " ", "in", " ", 
+      "to", " ", "evaluate", " ", "for", " ", "a", " ", "particular", " ", 
+      "cavity"}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"Stablity", " ", "=", " ", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"N", "[", 
+        RowBox[{"m", "[", "Mrt", "]"}], "]"}], "/.", "UniversalParameters"}], 
+      "/.", "CavityParametersWithNOCRYSTAL"}]}]}], "\[IndentingNewLine]", 
+   RowBox[{"CavityWaist", "  ", "=", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"10", "^", "6"}], "*", 
+       RowBox[{"N", "[", 
+        RowBox[{"w2a", "[", 
+         RowBox[{"qainverse", "[", "Mrt", "]"}], "]"}], "]"}]}], "/.", 
+      "UniversalParameters"}], "/.", "CavityParametersWithNOCRYSTAL", " ", 
+     RowBox[{"(*", 
+      RowBox[{"Find", " ", "waist", " ", "in", " ", "\[Mu]m"}], 
+      "*)"}]}]}]}]}]], "Input",
+ CellChangeTimes->{{3.662195164533535*^9, 3.6621955063775177`*^9}, {
+  3.662232539465043*^9, 3.6622325433786335`*^9}, {3.662232640188737*^9, 
+  3.662232655716019*^9}, {3.6622336469368505`*^9, 3.662233693990008*^9}, {
+  3.6622341796445866`*^9, 3.662234204039737*^9}, {3.6622345010063767`*^9, 
+  3.6622345353641267`*^9}, {3.6622345887394695`*^9, 3.66223459019143*^9}, {
+  3.6622474775617995`*^9, 3.6622474947862043`*^9}, {3.662247559169836*^9, 
+  3.6622475806550617`*^9}, {3.6622478524100065`*^9, 3.6622478769692755`*^9}, {
+  3.66224853266082*^9, 3.662248533843609*^9}, {3.6622487179535165`*^9, 
+  3.662248718134638*^9}, {3.662252593968324*^9, 3.6622526071030226`*^9}, {
+  3.662262263097138*^9, 3.6622622654657063`*^9}}],
+
+Cell[BoxData["0.6815508374851491`"], "Output",
+ CellChangeTimes->{{3.6621952881677427`*^9, 3.662195484698238*^9}, 
+   3.662232544776558*^9, {3.662232641978923*^9, 3.662232657179989*^9}, 
+   3.662233049620844*^9, {3.6622336486759977`*^9, 3.6622336972471614`*^9}, {
+   3.6622341805571847`*^9, 3.6622342048122487`*^9}, {3.662234503112769*^9, 
+   3.662234536567919*^9}, 3.662234590965942*^9, {3.6622474690871897`*^9, 
+   3.662247510033301*^9}, {3.6622475600434155`*^9, 3.662247581008296*^9}, {
+   3.6622478533396215`*^9, 3.662247877372536*^9}, 3.6622485343139153`*^9, 
+   3.662248718614951*^9, {3.662252597148431*^9, 3.662252607790483*^9}, 
+   3.6622622666725073`*^9}],
+
+Cell[BoxData["31.836772802864548`"], "Output",
+ CellChangeTimes->{{3.6621952881677427`*^9, 3.662195484698238*^9}, 
+   3.662232544776558*^9, {3.662232641978923*^9, 3.662232657179989*^9}, 
+   3.662233049620844*^9, {3.6622336486759977`*^9, 3.6622336972471614`*^9}, {
+   3.6622341805571847`*^9, 3.6622342048122487`*^9}, {3.662234503112769*^9, 
+   3.662234536567919*^9}, 3.662234590965942*^9, {3.6622474690871897`*^9, 
+   3.662247510033301*^9}, {3.6622475600434155`*^9, 3.662247581008296*^9}, {
+   3.6622478533396215`*^9, 3.662247877372536*^9}, 3.6622485343139153`*^9, 
+   3.662248718614951*^9, {3.662252597148431*^9, 3.662252607790483*^9}, 
+   3.662262266674507*^9}]
+}, Open  ]]
+},
+WindowSize->{905, 911},
+WindowMargins->{{Automatic, 359}, {Automatic, 0}},
+FrontEndVersion->"10.0 for Microsoft Windows (64-bit) (July 1, 2014)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 553, 10, 132, "Input"],
+Cell[1114, 32, 2247, 67, 172, "Input"],
+Cell[3364, 101, 2724, 83, 192, "Input"],
+Cell[6091, 186, 5026, 117, 532, "Input"],
+Cell[CellGroupData[{
+Cell[11142, 307, 2664, 66, 192, "Input"],
+Cell[13809, 375, 284, 4, 31, "Output"],
+Cell[14096, 381, 447, 10, 40, "Message"],
+Cell[14546, 393, 280, 4, 31, "Output"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14863, 402, 3162, 75, 192, "Input"],
+Cell[18028, 479, 664, 9, 31, "Output"],
+Cell[18695, 490, 662, 9, 64, "Output"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

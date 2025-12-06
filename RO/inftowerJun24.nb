@@ -1,0 +1,61 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      1707,         53]
+NotebookOptionsPosition[      1236,         36]
+NotebookOutlinePosition[      1631,         52]
+CellTagsIndexPosition[      1588,         49]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{"198596", "+", "156131", "+", "58992", "+", "20292", "+", "28805", 
+  "+", "500000"}]], "Input",
+ CellChangeTimes->{{3.833532540561734*^9, 3.8335325431997957`*^9}, {
+  3.833532634073855*^9, 3.833532636422905*^9}, {3.833532721580255*^9, 
+  3.833532722747025*^9}, {3.833532769386347*^9, 3.8335327976114388`*^9}, {
+  3.8335472636455727`*^9, 3.833547271776454*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"ebca6003-9f18-49c5-b6ac-16305ea50a87"],
+
+Cell[BoxData["962816"], "Output",
+ CellChangeTimes->{3.833532806722611*^9, 3.833548263287768*^9},
+ CellLabel->"Out[2]=",ExpressionUUID->"1edb34bd-32f1-44db-93f5-c4b53e537391"]
+}, Open  ]]
+},
+WindowSize->{808, 747},
+WindowMargins->{{4, Automatic}, {Automatic, 4}},
+FrontEndVersion->"12.2 for Mac OS X x86 (64-bit) (December 12, 2020)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"40f6e3cc-b616-433a-9255-6f8f5934b7aa"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 462, 7, 30, "Input",ExpressionUUID->"ebca6003-9f18-49c5-b6ac-16305ea50a87"],
+Cell[1045, 31, 175, 2, 34, "Output",ExpressionUUID->"1edb34bd-32f1-44db-93f5-c4b53e537391"]
+}, Open  ]]
+}
+]
+*)
+

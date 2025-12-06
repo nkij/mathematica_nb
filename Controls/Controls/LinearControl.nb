@@ -1,0 +1,683 @@
+(* Content-type: application/mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 6.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       145,          7]
+NotebookDataLength[     25200,        675]
+NotebookOptionsPosition[     21525,        595]
+NotebookOutlinePosition[     22122,        617]
+CellTagsIndexPosition[     22079,        614]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["\<\
+ 
+Mathematica Package for Linear Control
+ \
+\>", "Subtitle",
+ Evaluatable->False,
+ CellHorizontalScrolling->False,
+ TextAlignment->Center,
+ AspectRatioFixed->
+  True,ExpressionUUID->"02283551-6777-4204-bfeb-084da225dd9f"],
+
+Cell["Header", "Section",
+ Evaluatable->False,
+ AspectRatioFixed->
+  True,ExpressionUUID->"a70a2178-3dea-412c-aabe-6f9678d37518"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"BeginPackage", "[", "\"\<Controls`LinearControl`\>\"", "]"}], 
+  ";"}]], "Input",
+ PageWidth:>DirectedInfinity[1],
+ InitializationCell->True,
+ CellChangeTimes->{3.432994114078125*^9, 3.43299458278125*^9},
+ AspectRatioFixed->
+  True,ExpressionUUID->"f74358b2-749f-414f-84a0-00cf344955c6"],
+
+Cell[CellGroupData[{
+
+Cell["Usage message", "Section",
+ Evaluatable->False,
+ AspectRatioFixed->
+  True,ExpressionUUID->"eea6c590-f8b2-4df1-9838-76866190241d"],
+
+Cell["\<\
+dB::usage =
+\"dB [f] gives the amplitude of f in dB.\"
+
+Phase::usage =
+\"Phase [f] gives the phase of f in degree.\"
+
+BodePlotEx::usage =
+\"BodePlotEx [f, {x, xmin, xmax}] generates Bode plots of the
+open loop transfer function f as a function of x.\"
+
+XAxisLabel::usage =
+\"XAxisLabel is an option for BodePlotEx to change the label
+of the x-axis. Default is Hz.\"
+
+YAxisLabel::usage =
+\"YAxisLabel is an option for BodePlotEx to change the label
+of the y-axes. Default is {dB, degree}.\"
+
+MagnitudeRange::usage =
+\"MagnitudeRange is an option for BodePlotEx to change the range
+of the y-axis.\"
+
+PhaseRange::usage =
+\"PhaseRange is an option for BodePlotEx to change the range
+of the y-axis.\"
+
+PhaseReference::usage =
+\"PhaseReference is an option for BodePlotEx to set the refernce 
+point used for the phase of the first data point.\"
+
+SubRangeFactor::usage =
+\"SubRangeFactor is an option for BodePlotEx which specifies
+the interval range for plotting; default is \[Infinity].\"
+
+StepResponse::usage =
+\"StepResponse [f, s, tmax] plots the step response of the
+function f[s] up to tmax.\"
+
+RampResponse::usage =
+\"RampResponse [f, s, tmax] plots the ramp response of the
+function f[s] up to tmax.\"
+
+RampResponseResidual::usage =
+\"RampResponseResidual [f, s, tmax] plots the residual between
+the ramp response of the function f[s] and the ramp up to tmax.\"
+
+RootLocusPlotEx::usage =
+\"RootLocusPlotEx [f, s, {kmin, kmax}, klist] generates a root
+locus plot from the open loop function f[s] in the gain range
+between kmin and kmax. (Multiple) poles are represented by
+(double) crosses and zeros by circles. klist is optional
+and can be used to specify a list of interesting gain values
+which are marked with a dot in the plot.\"
+
+Begin [\"`Private`\"]\
+\>", "Input",
+ PageWidth:>Infinity,
+ InitializationCell->True,
+ CellChangeTimes->{{3.449603805703125*^9, 3.449603806546875*^9}, 
+   3.550152321592102*^9, {3.5501530539029884`*^9, 3.5501530560501113`*^9}, {
+   3.550153097189464*^9, 3.5501531627592144`*^9}, {3.5501532668271666`*^9, 
+   3.5501532904715195`*^9}},
+ AspectRatioFixed->
+  True,ExpressionUUID->"00a5d064-d99d-433c-aaa1-91af08ced972"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["dB and Phase", "Section",
+ Evaluatable->False,
+ AspectRatioFixed->
+  True,ExpressionUUID->"3e5bc4c6-6afa-4702-9fd7-af66932190bf"],
+
+Cell["\<\
+dB [g_] := 20 Log [10, Abs [g]]
+SetAttributes [dB, Listable];
+
+Phase [g_] := 180 / Pi If [Arg [g] < Pi/2, 
+                           Arg [g], 
+                           Arg [g] - 2 Pi]
+
+Phase [g_?NumberQ, ref_?NumberQ] := Module [
+    {p = N [180/Pi Arg [g]]},
+    While [p > ref + 180, p -= 360];
+    While [p < ref - 180, p += 360];
+    p]
+
+SetAttributes [Phase, Listable];\
+\>", "Input",
+ PageWidth:>Infinity,
+ InitializationCell->True,
+ AspectRatioFixed->
+  True,ExpressionUUID->"d16ef0b5-f503-4bf9-870e-e848b395ef1e"]
+}, Open  ]],
+
+Cell["Plot range", "Section",
+ Evaluatable->False,
+ CellChangeTimes->{{3.827149524837624*^9, 3.8271495265718517`*^9}},
+ AspectRatioFixed->
+  True,ExpressionUUID->"62971a8d-8d5c-4ecb-a598-fb12cdbf2174"],
+
+Cell["\<\
+plotRange[x_Graphics]:=PlotRange[x]
+plotRange[x_Legended]:=PlotRange[x\[LeftDoubleBracket]1\[RightDoubleBracket]]
+plotRange[x_]:={{},{}}\
+\>", "Input",
+ PageWidth:>Infinity,
+ InitializationCell->True,
+ CellChangeTimes->{
+  3.8271495340951624`*^9, {3.8271500507086306`*^9, 3.8271500518934493`*^9}},
+ AspectRatioFixed->
+  True,ExpressionUUID->"cbf672cf-bc98-4618-9963-68b20fb69fc1"],
+
+Cell["BodePlotEx", "Section",
+ Evaluatable->False,
+ CellChangeTimes->{3.550153120602803*^9, 3.5501531628492193`*^9},
+ AspectRatioFixed->
+  True,ExpressionUUID->"47160197-73b5-4521-8875-6bcf761fa5a3"],
+
+Cell["\<\
+Clear [BodePlotEx];
+
+SetAttributes [BodePlotEx, HoldFirst];
+
+Options [BodePlotEx] = Join [Options [LogLinearPlot],
+                     {XAxisLabel -> \"Hz\",
+                      YAxisLabel -> {\"dB\", \"degree\"},
+                      MagnitudeRange -> Automatic,
+                      PhaseRange -> Automatic,
+                      PhaseReference -> -45,
+                      SubRangeFactor -> \[Infinity]}];
+                      
+BodePlotEx [func_, {x_Symbol, xmin_, xmax_}, opts___] :=
+    Module [{graphArray, rangeArray, tmpArray,
+             logOpts, showOpts, disp, axesName, refPhase,
+             plt1, plt2, yRange, ref, subr},
+            subr = N [SubRangeFactor /. {opts} /. 
+                        Options [BodePlotEx]];
+            If [subr <= 1,
+                subr = SubRangeFactor /. Options [BodePlotEx]];
+            rangeArray = {Abs [xmin], Abs [xmax]};
+            While [rangeArray [[2]] / subr > rangeArray [[1]],
+                   rangeArray = Insert [rangeArray, 
+                                  rangeArray [[2]] / subr, 2]];
+            logOpts = Sequence@@FilterRules[{opts},Options[LogLinearPlot]];
+            disp = DisplayFunction /. {opts} /. 
+                       Options [BodePlotEx];
+            axesName = {XAxisLabel /. {opts} /. Options [BodePlotEx], 
+                  (YAxisLabel /. {opts} /. Options [BodePlotEx])[[1]]};
+            graphArray = {};
+            tmpArray = rangeArray;
+            While [Length [tmpArray] > 1,
+                   graphArray = Append [graphArray,
+                       LogLinearPlot [Evaluate [dB [func]], 
+                           {x, tmpArray [[1]], 
+                               tmpArray [[2]]},
+                           DisplayFunction -> Identity,
+                           PlotRange -> 
+                               (MagnitudeRange /. {opts} /.
+                                Options [BodePlotEx]),
+                           FrameLabel -> axesName,
+                           PlotLabel -> \"Magnitude\",
+                           Evaluate[logOpts],
+                           GridLines -> Automatic,
+                           Frame -> True]];
+                   tmpArray = Rest [tmpArray]];
+            If [(PlotLabel /. {opts}) =!= PlotLabel,
+                Print [PlotLabel /. {opts}]];
+            yRange = Flatten /@ Transpose [
+                 plotRange /@ graphArray];
+            yRange = Transpose [{Min /@ yRange, Max /@ yRange}];   
+            showOpts = Sequence@@FilterRules[{opts},Options[Show]];
+            plt1 = Show [graphArray, 
+                        DisplayFunction -> disp,
+                        PlotRange -> yRange,
+                        Evaluate[showOpts]];
+
+            axesName = {XAxisLabel /. {opts} /. Options [BodePlotEx], 
+                  (YAxisLabel /. {opts} /. Options [BodePlotEx])[[2]]};
+            graphArray = {};
+            tmpArray = rangeArray;
+            refPhase = (PhaseReference /. {opts} /. Options [BodePlotEx]);
+            ref = Phase [func /. x -> tmpArray [[1]], refPhase];
+            While [Length [tmpArray] > 1,
+                   ref = Phase [N [func /. x -> Sqrt [Abs [
+                       tmpArray [[1]] tmpArray [[2]]]]], ref];
+                   graphArray = Append [graphArray,
+                       LogLinearPlot [Evaluate [Phase [func, ref]], 
+                           {x, tmpArray [[1]], 
+                               tmpArray [[2]]},
+                           DisplayFunction -> Identity,
+                           PlotRange -> 
+                               (PhaseRange /. {opts} /.
+                                Options [BodePlotEx]),
+                           FrameLabel -> axesName,
+                           PlotLabel -> \"Phase\",
+                           Evaluate[logOpts],
+                           GridLines -> Automatic,
+                           Frame -> True]];
+                   tmpArray = Rest [tmpArray]];
+            yRange = Flatten /@ Transpose [
+                 plotRange /@ graphArray];
+            yRange = Transpose [{Min /@ yRange, Max /@ yRange}];   
+            plt2 = Show [graphArray, 
+                       DisplayFunction -> disp,
+                       PlotRange -> yRange,
+                       Evaluate[showOpts]];
+            GraphicsGrid[{{plt1},{plt2}}]
+           ]\
+\>", "Input",
+ PageWidth:>DirectedInfinity[1],
+ InitializationCell->True,
+ CellChangeTimes->{{3.43299416090625*^9, 3.432994210546875*^9}, {
+   3.43299437865625*^9, 3.43299440009375*^9}, {3.43299444265625*^9, 
+   3.432994458359375*^9}, {3.4329947055625*^9, 3.432994733109375*^9}, {
+   3.432994837859375*^9, 3.43299484428125*^9}, {3.432994932390625*^9, 
+   3.432994935640625*^9}, {3.432994991203125*^9, 3.432995008421875*^9}, 
+   3.432995456609375*^9, {3.43299550540625*^9, 3.432995508921875*^9}, {
+   3.432995569296875*^9, 3.432995575328125*^9}, {3.43299561046875*^9, 
+   3.432995614046875*^9}, 3.4329957675*^9, {3.432995851578125*^9, 
+   3.432995882453125*^9}, {3.432995937015625*^9, 3.432996023515625*^9}, {
+   3.4329960540625*^9, 3.432996079359375*^9}, {3.432996323296875*^9, 
+   3.432996374203125*^9}, {3.432996432625*^9, 3.432996434171875*^9}, {
+   3.432996541953125*^9, 3.432996546453125*^9}, {3.43299657759375*^9, 
+   3.43299669790625*^9}, {3.432996743109375*^9, 3.432996746203125*^9}, {
+   3.4329968765625*^9, 3.4329969154375*^9}, {3.432996950125*^9, 
+   3.432996954703125*^9}, {3.432997046484375*^9, 3.432997049671875*^9}, {
+   3.449603835546875*^9, 3.44960383646875*^9}, {3.550153121487854*^9, 
+   3.5501531642392993`*^9}, {3.827148281106212*^9, 3.82714828559262*^9}, {
+   3.827150064164891*^9, 3.8271500757050753`*^9}},
+ AspectRatioFixed->
+  True,ExpressionUUID->"7ada16b2-bdc2-4927-857e-09165c91ddf3"],
+
+Cell[CellGroupData[{
+
+Cell["StepResponse", "Section",
+ Evaluatable->False,
+ AspectRatioFixed->
+  True,ExpressionUUID->"02888b73-126d-4203-aa47-ef2316b92d16"],
+
+Cell["\<\
+StepResponse [f_, s_Symbol, tmax_, opts___] :=
+     Module [{plt, func},
+             func [t_] = Chop [Simplify [
+                InverseLaplaceTransform [
+                    Apart [f/s // N], s, t]]];
+             Off [Plot::plnr];
+             plt = Plot [{1, Evaluate [func[t]]},
+                        {t, tmax/10^6, tmax}, opts, 
+                        PlotRange -> {{0, tmax}, {0, 2}},
+                        GridLines -> Automatic,
+                        Frame -> True];
+             On [Plot::plnr];
+             plt
+            ];\
+\>", "Input",
+ PageWidth:>Infinity,
+ InitializationCell->True,
+ AspectRatioFixed->
+  True,ExpressionUUID->"c70e22da-e817-43b5-b594-5335e555edb9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["RampResponse and RampResponseResidual", "Section",
+ Evaluatable->False,
+ AspectRatioFixed->
+  True,ExpressionUUID->"19e17f82-13cd-46fb-9075-10c0867ddb61"],
+
+Cell["\<\
+RampResponse [f_, s_Symbol, tmax_, opts___] :=
+     Module [{plt, func},
+             func [t_] = Chop [N [Simplify [
+                InverseLaplaceTransform [
+                    Apart [f/s^2 // N], s, t]]]];
+             Off [Plot::plnr];
+             plt = Plot [{t, func[t]},
+                        {t, tmax/10^4, tmax}, opts, 
+                        PlotRange -> {{0, tmax}, {0, tmax}},
+                        GridLines -> Automatic];
+             On [Plot::plnr];
+             plt
+            ];
+
+RampResponseResidual [f_, s_Symbol, tmax_, opts___] :=
+     Module [{plt, func},
+             func [t_] = Chop [N [Simplify [
+                InverseLaplaceTransform [
+                    Apart [f/s^2 // N], s, t]]]];
+             Off [Plot::plnr];
+             plt = Plot [func[t] - t,
+                        {t, tmax/10^4, tmax}, opts, 
+                        PlotRange -> {{0, tmax}, Automatic},
+                        GridLines -> Automatic];
+             On [Plot::plnr];
+             plt
+            ];\
+\>", "Input",
+ PageWidth:>Infinity,
+ InitializationCell->True,
+ AspectRatioFixed->
+  True,ExpressionUUID->"94dc86a8-f586-4bff-9814-1752f56e07b4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["RootLocusPlotEx", "Section",
+ Evaluatable->False,
+ CellChangeTimes->{3.5501532906995325`*^9},
+ AspectRatioFixed->
+  True,ExpressionUUID->"21c4817b-23f8-41f5-a071-f33be0f55e9e"],
+
+Cell["\<\
+xy [l_] := Transpose [{Re [l], Im [l]}];
+withinRange [x_, range_] := NumberQ [x] &&
+                    (Re [x] > range [[1,1]]) &&
+                    (Re [x] < range [[1,2]]) &&
+                    (Im [x] > range [[2,1]]) &&
+                    (Im [x] < range [[2,2]])
+
+kreis [p_, pSize_] := {Circle [p, Scaled [1.2 pSize]]}
+disc [p_, pSize_] := {Disk [p, Scaled [0.7 pSize]]}
+cross [p_, pSize_] := 
+  {Line [{Scaled [pSize, p], 
+          Scaled [-pSize, p]}],
+   Line [{Scaled [{-1,1} pSize, p], 
+          Scaled [{1,-1} pSize, p]}]}
+doublecross [p_, pSize_] := 
+  {Line [{Scaled [{1.3,0.7} pSize, p], 
+          Scaled [{-0.7, -1.3} pSize, p]}],
+   Line [{Scaled [{-1.3,0.7} pSize, p], 
+          Scaled [{0.7,-1.3} pSize, p]}],
+   Line [{Scaled [{0.7,1.3} pSize, p], 
+          Scaled [{-1.3,-0.7} pSize, p]}],
+   Line [{Scaled [{-0.7,1.3} pSize, p], 
+          Scaled [{1.3,-0.7} pSize, p]}]}
+          
+SortRoots [l_] := 
+    Module [{srt, i, j, last, ord, urd, chi, pos},
+            For [last = l [[1]]; srt = {last};
+                 i = 2, i <= Length [l], i++,
+                 urd = l [[i]];
+                 For [ord = {}; j = 1, j <= Length [last], j++,
+                      chi = Abs [urd - last [[j]]];
+                      pos = First [First [Position [chi, Min [chi]]]];
+                      ord = Append [ord, urd [[pos]]];
+                      urd = Delete [urd, pos];
+                     ];
+                 srt = Append [srt, ord]; 
+                 last = ord;
+                ];
+            srt
+           ];  
+           
+LookForBreakPoints [l_] :=
+    Module [{kls, elm, last, dir, pos, ave, new, i},
+            For [kls = l; 
+                 i = 2, i < Length [kls], i++,
+                 last = kls [[i-1]];
+                 elm = kls [[i]];
+                 next = kls [[i+1]];
+                 dir = Arg [next-elm] - Arg [elm-last] // N;
+                 bigdir = Select [
+                     dir, N[Abs[#] > Pi/18]&];
+                 If [Length [bigdir] <= 0, Continue []];
+                 bigdir = Flatten [
+                     Position [dir, #]& /@ bigdir];
+                 new = elm;
+                 While [Length [bigdir] > 0,
+                     pos = bigdir [[1]];
+                     pos = Select [bigdir,
+                         Abs [elm [[#]] - elm [[pos]]] <
+                         5 Abs [elm [[pos]] - last [[pos]]]&];
+                     ave = Apply [Plus, elm [[pos]]] /
+                           Length [pos];
+                     new = ReplacePart [new, ave, {#}& /@ pos];       
+                     bigdir = Complement [bigdir, pos];
+                     ];
+                 kls = Insert [kls, new, i + 1];
+                 i=i+2;
+            ];
+            kls
+           ];
+\
+\>", "Input",
+ PageWidth:>Infinity,
+ InitializationCell->True,
+ AspectRatioFixed->
+  True,ExpressionUUID->"bfb331c5-cac6-4319-a798-9757b0b2fdc8"]
+}, Open  ]],
+
+Cell["\<\
+SetAttributes [RootLocusPlotEx, HoldFirst];
+
+Options [RootLocusPlotEx] = Join [{PlotDivision -> 200},
+                                Options [ListPlot]];
+
+RootLocusPlotEx [f_, s_, {kmin_:0, kmax_}, kl_List:{}, opts___] := 
+    Module [{range, maxRange, small, charEqn,
+             fnc, fnc2, pltOpts, disp,
+             poles, singlepoles, multipoles, zeros,
+             K, ktbl, kList, tblmax, pSize,
+             zeroPoints, singlepolePoints,
+             multipolePoints, kPoints,
+             locusPoints, locusLines},
+        fnc = f // Expand // Simplify // N;
+        charEqn [K_] = NSolve [
+            Denominator [fnc] + K Numerator [fnc] == 0, s];
+        tblmax = PlotDivision /. {opts} /. 
+                 Options [RootLocusPlotEx];
+        ktbl = Table [kmin + (kmax - kmin) (2^(x/tblmax) - 1), 
+                      {x, 0, tblmax}] // N;
+        fnc2 [K_] := N [s /. charEqn [K]];
+        SetAttributes [fnc2, Listable];
+        SetAttributes [charEqn, Listable];
+        kList = fnc2 [ktbl];
+        kList = SortRoots [kList];
+        kList = LookForBreakPoints [kList];
+        kList = Transpose [xy /@ kList];
+        pltOpts = Sequene@@FilterRules[{opts},Options[ListPlot]];
+        disp = DisplayFunction /. {opts} /. 
+                 Options [RootLocusPlotEx];
+        locusLines = ListPlot [#, 
+            DisplayFunction -> Identity,
+            Joined -> True,
+            Evaluate[pltOpts],
+            AspectRatio -> Automatic]& /@ kList;
+        range = If [Length [locusLines] > 0, PlotRange [locusLines [[1]]],
+                    {0, 1}];
+        maxRange = Max[Abs [Flatten[range]]];
+        small = 10^-4 maxRange;
+        poles = Chop [Select [Sort [s /. charEqn [10^-6*kmin] // N], 
+                      withinRange[#, range]&], small];
+        zeros = Chop [Select [Sort [s /. charEqn [10^5*kmax] // N],
+                      withinRange[#, range]&], small];      
+        multipoles = If [Length [poles] > 1,
+            Map [First [#]&,
+                Select [Transpose [{RotateLeft [poles], -poles}], 
+                        Abs [Plus @@ #] < maxRange/10^4&]],
+            {}];
+        singlepoles = Complement [poles, multipoles];
+        kList = If [Length [kl] < 1, {},
+                    Select [Flatten [N [s /. charEqn [kl]]], 
+                        withinRange[#, range]&]];
+        pSize = {0.01, 0.01};  
+\t\tzeroPoints = 
+\t\t    Flatten [Map [kreis[#, pSize]&, xy[zeros]]];
+\t\tsinglepolePoints = 
+\t\t    Flatten [Map [cross[#,pSize]&, xy[singlepoles]]];
+\t\tmultipolePoints = 
+\t\t    Flatten [Map [doublecross[#, pSize]&, xy[multipoles]]];
+\t\tkPoints = 
+\t\t    Flatten [Map [disc[#, pSize]&, xy [kList]]];
+        locusPoints = Graphics [
+            Join [singlepolePoints, multipolePoints,
+                  zeroPoints, kPoints], 
+            PlotRange -> range];
+        Show [locusLines, locusPoints,
+              DisplayFunction -> disp]
+    ];
+\
+\>", "Input",
+ PageWidth:>DirectedInfinity[1],
+ InitializationCell->True,
+ CellChangeTimes->{{3.432994517578125*^9, 3.432994518453125*^9}, {
+  3.432994554765625*^9, 3.43299456609375*^9}, {3.432994997546875*^9, 
+  3.43299499915625*^9}, {3.43299719103125*^9, 3.43299719571875*^9}, {
+  3.550153290921545*^9, 3.5501532916995897`*^9}},
+ AspectRatioFixed->
+  True,ExpressionUUID->"75dad5ec-444a-4b5f-959e-82797522b160"],
+
+Cell[CellGroupData[{
+
+Cell["End", "Section",
+ Evaluatable->False,
+ AspectRatioFixed->
+  True,ExpressionUUID->"351b8dce-659d-4216-9356-50b3fb614b68"],
+
+Cell["\<\
+End [] (* Control`LinearControl`Private` *)
+
+EndPackage [] (* Control`LinearControl` *)\
+\>", "Input",
+ PageWidth:>Infinity,
+ InitializationCell->True,
+ AspectRatioFixed->
+  True,ExpressionUUID->"005368a1-3374-45aa-9b7e-c320ff4b5d62"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Examples", "Section",
+ Evaluatable->False,
+ AspectRatioFixed->
+  True,ExpressionUUID->"12b3818f-157b-47c1-8bc4-c9949ecb82ef"],
+
+Cell["<< Control`LinearControl`", "Input",
+ PageWidth:>Infinity,
+ AspectRatioFixed->
+  True,ExpressionUUID->"c5dd9d7f-1c29-4ae3-b459-b92576ee8982"],
+
+Cell["\<\
+openLoop [s_] := 100 (p / (s + p))^2 /. p -> 2 Pi 10
+closedLoop [s_] := openLoop[s]/(1 + openLoop[s])\
+\>", "Input",
+ PageWidth:>Infinity,
+ AspectRatioFixed->
+  True,ExpressionUUID->"6e5bf488-7c2e-4812-bef6-65ce365bf6f7"],
+
+Cell["\<\
+BodePlotEx [openLoop [2 Pi I f], {f, 1, 200}, 
+          PlotLabel -> \"Double Pole Transfer Function\",
+          XAxisLabel -> \"kHz\",
+          MagnitudeRange -> {-10, 50},
+          PhaseRange -> {-200, 0}]\
+\>", "Input",
+ PageWidth:>Infinity,
+ CellChangeTimes->{3.550153134238583*^9, 3.5501531643543053`*^9},
+ AspectRatioFixed->
+  True,ExpressionUUID->"c98f00fc-1949-4f0e-8dd5-b208bb36bd31"],
+
+Cell["\<\
+StepResponse [closedLoop[s], s, 0.05]
+RampResponse [closedLoop[s], s, 0.02]\
+\>", "Input",
+ PageWidth:>Infinity,
+ AspectRatioFixed->
+  True,ExpressionUUID->"4a35f171-ba9a-4104-bc2f-eb17075d68a8"],
+
+Cell["\<\
+f[s_]:= (s + 5) Abs [p]^2/(s^2 + s p + p^2)*
+                Abs [p]^2/(s+p)^2     /. p -> 2 Pi 10;
+RootLocusPlotEx [f[s], s, {0.0001, 0.2}, {0.005, 0.01, 0.02, 0.04},
+               PlotRange -> {{-150, 50}, {-100, 100}}]\
+\>", "Input",
+ PageWidth:>Infinity,
+ CellChangeTimes->{3.5501532919056015`*^9},
+ AspectRatioFixed->
+  True,ExpressionUUID->"988a5c30-3238-4f46-9bef-6471b64bd745"]
+}, Open  ]]
+},
+AutoGeneratedPackage->Automatic,
+WindowToolbars->{},
+CellGrouping->Manual,
+WindowSize->{913.5, 996.},
+WindowMargins->{{Automatic, 495}, {Automatic, 0}},
+PrivateNotebookOptions->{"VersionedStylesheet"->{"Default.nb"[8.] -> False}},
+ShowCellLabel->True,
+ShowCellTags->False,
+FrontEndVersion->"12.1 for Microsoft Windows (64-bit) (March 18, 2020)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"b3154977-e0e7-42e5-92a5-156ed8259d10"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[545, 20, 231, 9, 117, "Subtitle",ExpressionUUID->"02283551-6777-4204-bfeb-084da225dd9f",
+ Evaluatable->False],
+Cell[779, 31, 129, 3, 67, "Section",ExpressionUUID->"a70a2178-3dea-412c-aabe-6f9678d37518",
+ Evaluatable->False],
+Cell[911, 36, 322, 8, 40, "Input",ExpressionUUID->"f74358b2-749f-414f-84a0-00cf344955c6",
+ InitializationCell->True],
+Cell[CellGroupData[{
+Cell[1258, 48, 136, 3, 67, "Section",ExpressionUUID->"eea6c590-f8b2-4df1-9838-76866190241d",
+ Evaluatable->False],
+Cell[1397, 53, 2162, 64, 963, "Input",ExpressionUUID->"00a5d064-d99d-433c-aaa1-91af08ced972",
+ InitializationCell->True]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3596, 122, 135, 3, 67, "Section",ExpressionUUID->"3e5bc4c6-6afa-4702-9fd7-af66932190bf",
+ Evaluatable->False],
+Cell[3734, 127, 534, 19, 266, "Input",ExpressionUUID->"d16ef0b5-f503-4bf9-870e-e848b395ef1e",
+ InitializationCell->True]
+}, Open  ]],
+Cell[4283, 149, 201, 4, 67, "Section",ExpressionUUID->"62971a8d-8d5c-4ecb-a598-fb12cdbf2174",
+ Evaluatable->False],
+Cell[4487, 155, 390, 10, 75, "Input",ExpressionUUID->"cbf672cf-bc98-4618-9963-68b20fb69fc1",
+ InitializationCell->True],
+Cell[4880, 167, 199, 4, 67, "Section",ExpressionUUID->"47160197-73b5-4521-8875-6bcf761fa5a3",
+ Evaluatable->False],
+Cell[5082, 173, 5735, 112, 1537, "Input",ExpressionUUID->"7ada16b2-bdc2-4927-857e-09165c91ddf3",
+ InitializationCell->True],
+Cell[CellGroupData[{
+Cell[10842, 289, 135, 3, 67, "Section",ExpressionUUID->"02888b73-126d-4203-aa47-ef2316b92d16",
+ Evaluatable->False],
+Cell[10980, 294, 702, 19, 266, "Input",ExpressionUUID->"c70e22da-e817-43b5-b594-5335e555edb9",
+ InitializationCell->True]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11719, 318, 160, 3, 67, "Section",ExpressionUUID->"19e17f82-13cd-46fb-9075-10c0867ddb61",
+ Evaluatable->False],
+Cell[11882, 323, 1174, 32, 487, "Input",ExpressionUUID->"94dc86a8-f586-4bff-9814-1752f56e07b4",
+ InitializationCell->True]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[13093, 360, 182, 4, 67, "Section",ExpressionUUID->"21c4817b-23f8-41f5-a071-f33be0f55e9e",
+ Evaluatable->False],
+Cell[13278, 366, 2906, 76, 1235, "Input",ExpressionUUID->"bfb331c5-cac6-4319-a798-9757b0b2fdc8",
+ InitializationCell->True]
+}, Open  ]],
+Cell[16199, 445, 3343, 78, 1020, "Input",ExpressionUUID->"75dad5ec-444a-4b5f-959e-82797522b160",
+ InitializationCell->True],
+Cell[CellGroupData[{
+Cell[19567, 527, 126, 3, 70, "Section",ExpressionUUID->"351b8dce-659d-4216-9356-50b3fb614b68",
+ Evaluatable->False],
+Cell[19696, 532, 244, 8, 57, "Input",ExpressionUUID->"005368a1-3374-45aa-9b7e-c320ff4b5d62",
+ InitializationCell->True]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[19977, 545, 131, 3, 70, "Section",ExpressionUUID->"12b3818f-157b-47c1-8bc4-c9949ecb82ef",
+ Evaluatable->False],
+Cell[20111, 550, 147, 3, 28, "Input",ExpressionUUID->"c5dd9d7f-1c29-4ae3-b459-b92576ee8982"],
+Cell[20261, 555, 231, 6, 43, "Input",ExpressionUUID->"6e5bf488-7c2e-4812-bef6-65ce365bf6f7"],
+Cell[20495, 563, 407, 10, 86, "Input",ExpressionUUID->"c98f00fc-1949-4f0e-8dd5-b208bb36bd31"],
+Cell[20905, 575, 205, 6, 43, "Input",ExpressionUUID->"4a35f171-ba9a-4104-bc2f-eb17075d68a8"],
+Cell[21113, 583, 396, 9, 72, "Input",ExpressionUUID->"988a5c30-3238-4f46-9bef-6471b64bd745"]
+}, Open  ]]
+}
+]
+*)
+

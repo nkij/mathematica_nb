@@ -1,0 +1,88 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      2833,         80]
+NotebookOptionsPosition[      2478,         66]
+NotebookOutlinePosition[      2880,         82]
+CellTagsIndexPosition[      2837,         79]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[{
+ RowBox[{"SATK", " ", "=", " ", "226"}], "\[IndentingNewLine]", 
+ RowBox[{"WATK", " ", "=", " ", 
+  RowBox[{
+   RowBox[{"Floor", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+      "BaseWeaponDamage", "+", "variance", "+", "StatBonus", "+", 
+       "Refinement", "+", "OverUpgrade", "+", "HighUpgrade"}], ")"}], " ", 
+     "SERCAddition", " ", "SERCReduction", " ", "ElementMiltiplier", " ", 
+     "VI", " ", "EDP"}], "]"}], "/.", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"SERCAddition", "\[Rule]", " ", "1"}], ",", " ", 
+     RowBox[{"SERCReduction", "\[Rule]", " ", "1"}], ",", 
+     RowBox[{"ElementMiltiplier", "\[Rule]", " ", "1"}], " ", ",", " ", 
+     RowBox[{"VI", "\[Rule]", " ", "1"}], ",", " ", 
+     RowBox[{"EDP", "\[Rule]", " ", "1"}]}], "}"}]}]}], "\[IndentingNewLine]", 
+ RowBox[{"FinalATK", " ", "=", " ", 
+  RowBox[{"Floor", "[", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"2", " ", "SATK"}], "+", "WATK", "+", "PEATK", "+", 
+            "EATK", "+", "OIATK", "+", "CATK", "+", "BuffATK", "+", 
+            "MasteryATK"}], ")"}], "AKM", " ", "Skillpercent", " ", 
+          "Skillmultiplierpercent", " ", "HardDEF"}], ")"}], "-", "SiftDEF"}],
+        ")"}], " ", "Longrangepercent", " ", 
+      RowBox[{"(", 
+       RowBox[{"1.4", " ", "cridamagepercent"}], ")"}]}], ")"}], " ", 
+    "DarkClaw"}], "]"}]}]}], "Input",
+ CellChangeTimes->{{3.832806578810958*^9, 3.832806586077217*^9}, {
+  3.832893159833897*^9, 3.832893185913321*^9}, {3.8328935193643*^9, 
+  3.832893639186973*^9}, {3.832893746940114*^9, 3.832893818109035*^9}, {
+  3.832893922688274*^9, 3.832893988885851*^9}, {3.8328941400035067`*^9, 
+  3.832894164858911*^9}, {3.832894220667839*^9, 
+  3.832894276784049*^9}},ExpressionUUID->"43c7a554-a1ae-4886-9f1b-\
+69f52e08efb8"]
+},
+WindowSize->{808, 747},
+WindowMargins->{{-1114, Automatic}, {Automatic, -364}},
+FrontEndVersion->"12.2 for Mac OS X x86 (64-bit) (December 12, 2020)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"0d252b32-a32c-4de1-91c0-ba43586b8754"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 1916, 44, 220, "Input",ExpressionUUID->"43c7a554-a1ae-4886-9f1b-69f52e08efb8"]
+}
+]
+*)
+

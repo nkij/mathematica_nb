@@ -1,0 +1,117 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 11.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      3280,        107]
+NotebookOptionsPosition[      2829,         88]
+NotebookOutlinePosition[      3184,        104]
+CellTagsIndexPosition[      3141,        101]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{"ClearAll", "[", 
+  RowBox[{
+  "r", ",", " ", "a", ",", " ", "n", ",", " ", "c", ",", " ", "e", ",", " ", 
+   "m", ",", " ", "P", ",", " ", "K"}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Eq1", "=", 
+   RowBox[{"r", "\[Equal]", 
+    RowBox[{"a", "+", "n"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Eq2", "=", 
+   RowBox[{"e", "==", 
+    RowBox[{
+     RowBox[{"P", " ", "r"}], "+", "s"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Eq3", "=", 
+   RowBox[{"a", " ", "==", " ", 
+    RowBox[{"K", " ", "e"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Simplify", "[", 
+  RowBox[{"Solve", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"Eq1", ",", "Eq2", ",", "Eq3"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"r", ",", " ", "a", ",", " ", "e"}], "}"}]}], "]"}], 
+  "]"}]}], "Input",
+ CellChangeTimes->{{3.749246451014422*^9, 3.749246551192349*^9}, {
+  3.749246599783125*^9, 3.749246628363085*^9}, {3.749246755861182*^9, 
+  3.749246761243124*^9}, {3.749492511445413*^9, 3.7494925156176147`*^9}, {
+  3.749492587127905*^9, 3.749492656728147*^9}, {3.749492700488872*^9, 
+  3.749492735516953*^9}},ExpressionUUID->"5906ef0e-f8e0-469a-9e68-\
+e8da932b9033"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"r", "\[Rule]", 
+     FractionBox[
+      RowBox[{"n", "+", 
+       RowBox[{"K", " ", "s"}]}], 
+      RowBox[{"1", "-", 
+       RowBox[{"K", " ", "P"}]}]]}], ",", 
+    RowBox[{"a", "\[Rule]", 
+     RowBox[{"-", 
+      FractionBox[
+       RowBox[{"K", " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"n", " ", "P"}], "+", "s"}], ")"}]}], 
+       RowBox[{
+        RowBox[{"-", "1"}], "+", 
+        RowBox[{"K", " ", "P"}]}]]}]}], ",", 
+    RowBox[{"e", "\[Rule]", 
+     FractionBox[
+      RowBox[{
+       RowBox[{"n", " ", "P"}], "+", "s"}], 
+      RowBox[{"1", "-", 
+       RowBox[{"K", " ", "P"}]}]]}]}], "}"}], "}"}]], "Output",
+ CellChangeTimes->{{3.7492464782497797`*^9, 3.749246551690158*^9}, {
+   3.749246609145957*^9, 3.749246628596237*^9}, 3.749246761559659*^9, {
+   3.7494926352723207`*^9, 3.7494926573985977`*^9}, {3.749492701411057*^9, 
+   3.749492736118278*^9}},ExpressionUUID->"982d2b01-183e-4461-a1ba-\
+eeb41a308c0a"]
+}, Open  ]]
+},
+WindowSize->{808, 752},
+WindowMargins->{{20, Automatic}, {Automatic, 44}},
+FrontEndVersion->"11.1 for Mac OS X x86 (32-bit, 64-bit Kernel) (April 27, \
+2017)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 1216, 31, 117, "Input", "ExpressionUUID" -> \
+"5906ef0e-f8e0-469a-9e68-e8da932b9033"],
+Cell[1799, 55, 1014, 30, 106, "Output", "ExpressionUUID" -> \
+"982d2b01-183e-4461-a1ba-eeb41a308c0a"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

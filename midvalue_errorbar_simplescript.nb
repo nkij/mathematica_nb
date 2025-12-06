@@ -1,0 +1,100 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 12.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      3679,         92]
+NotebookOptionsPosition[      3017,         73]
+NotebookOutlinePosition[      3414,         89]
+CellTagsIndexPosition[      3371,         86]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"y1", "=", "5374.0"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"y2", "=", "5490.0"}], ";"}], "\[IndentingNewLine]", 
+ FractionBox[
+  RowBox[{"y2", "+", "y1"}], "2"], "\[IndentingNewLine]", 
+ RowBox[{"y2", "-", "%"}]}], "Input",
+ CellChangeTimes->{{3.81925636662173*^9, 3.819256460042385*^9}, {
+  3.819256531613572*^9, 3.819256540105442*^9}, {3.819256691278493*^9, 
+  3.8192567466541758`*^9}, {3.8202187132841454`*^9, 3.820218726427599*^9}, {
+  3.820218758601091*^9, 3.820218780631707*^9}, {3.8202188684057007`*^9, 
+  3.8202188932919397`*^9}, {3.820218943366696*^9, 3.8202189743647537`*^9}, {
+  3.82021901971734*^9, 3.820219062063908*^9}, {3.820824368109964*^9, 
+  3.820824373596879*^9}, {3.8208244066211653`*^9, 3.820824448525379*^9}, {
+  3.820825362158996*^9, 3.820825527440504*^9}},
+ CellLabel->
+  "In[153]:=",ExpressionUUID->"d82fed3f-0848-4df9-ab26-973675eed310"],
+
+Cell[BoxData["5432.`"], "Output",
+ CellChangeTimes->{
+  3.819256371451833*^9, {3.819256448065805*^9, 3.8192564605106373`*^9}, {
+   3.819256535616686*^9, 3.819256540331403*^9}, {3.819256695419004*^9, 
+   3.819256747286063*^9}, {3.820218742048538*^9, 3.820218781262189*^9}, {
+   3.820218873836038*^9, 3.8202188938121653`*^9}, {3.820218947461425*^9, 
+   3.820218975041609*^9}, 3.820219024082232*^9, 3.82021906344249*^9, 
+   3.82082437479278*^9, {3.820824412799156*^9, 3.820824448853627*^9}, {
+   3.820825367738953*^9, 3.8208254785092983`*^9}, {3.8208255093442307`*^9, 
+   3.82082552769921*^9}},
+ CellLabel->
+  "Out[155]=",ExpressionUUID->"abd0f7de-b16a-4feb-a497-0abd2d1b872f"],
+
+Cell[BoxData["58.`"], "Output",
+ CellChangeTimes->{
+  3.819256371451833*^9, {3.819256448065805*^9, 3.8192564605106373`*^9}, {
+   3.819256535616686*^9, 3.819256540331403*^9}, {3.819256695419004*^9, 
+   3.819256747286063*^9}, {3.820218742048538*^9, 3.820218781262189*^9}, {
+   3.820218873836038*^9, 3.8202188938121653`*^9}, {3.820218947461425*^9, 
+   3.820218975041609*^9}, 3.820219024082232*^9, 3.82021906344249*^9, 
+   3.82082437479278*^9, {3.820824412799156*^9, 3.820824448853627*^9}, {
+   3.820825367738953*^9, 3.8208254785092983`*^9}, {3.8208255093442307`*^9, 
+   3.820825527703414*^9}},
+ CellLabel->
+  "Out[156]=",ExpressionUUID->"0a0eb16e-abd3-487d-8236-5359975ec8f1"]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.819256434164585*^9, 
+  3.819256443122987*^9}},ExpressionUUID->"8f911e62-350f-4b71-8892-\
+8b7614e5e3b0"]
+},
+WindowSize->{808, 690},
+WindowMargins->{{Automatic, 242}, {Automatic, -900}},
+FrontEndVersion->"12.1 for Mac OS X x86 (64-bit) (March 18, 2020)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"1c14e37f-371c-4dd0-92a3-f0e98b474d85"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 913, 17, 111, "Input",ExpressionUUID->"d82fed3f-0848-4df9-ab26-973675eed310"],
+Cell[1496, 41, 674, 11, 34, "Output",ExpressionUUID->"abd0f7de-b16a-4feb-a497-0abd2d1b872f"],
+Cell[2173, 54, 673, 11, 34, "Output",ExpressionUUID->"0a0eb16e-abd3-487d-8236-5359975ec8f1"]
+}, Open  ]],
+Cell[2861, 68, 152, 3, 30, "Input",ExpressionUUID->"8f911e62-350f-4b71-8892-8b7614e5e3b0"]
+}
+]
+*)
+
